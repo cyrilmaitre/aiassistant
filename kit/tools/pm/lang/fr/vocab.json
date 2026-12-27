@@ -396,7 +396,8 @@
     "colRequester": "Demandeur",
     "draftsReady": "Réponses prêtes à envoyer (brouillons de la boîte mail)",
     "processesDue": "Processus à faire",
-    "processChanged": "les étapes ont changé : à approuver de nouveau"
+    "processChanged": "les étapes ont changé : à approuver de nouveau",
+    "tripsNext": "Déplacements à venir"
   },
   "agents": {
     "look": "à regarder",
@@ -500,7 +501,9 @@
       "person": "Personnes",
       "team": "Équipes",
       "app": "Applications",
-      "process": "Processus"
+      "process": "Processus",
+      "site": "Sites",
+      "trip": "Déplacements"
     },
     "fields": {
       "role": "Rôle",
@@ -524,7 +527,15 @@
       "every": "Chaque",
       "next": "Prochaine date",
       "approved": "Étapes approuvées",
-      "owner": "Responsable"
+      "owner": "Responsable",
+      "timezone": "Fuseau horaire",
+      "hours": "Heures de travail",
+      "days": "Jours de travail",
+      "holidays": "Jours fériés",
+      "start": "Du",
+      "end": "Au",
+      "status": "État",
+      "people": "Personnes à voir"
     },
     "back": {
       "person.reports_to": "Encadre",
@@ -538,7 +549,9 @@
       "app.depends_on": "Utilisée par",
       "process.owner": "Responsable du processus",
       "process.contacts": "Contact pour le processus",
-      "process.apps": "Processus qui l'utilisent"
+      "process.apps": "Processus qui l'utilisent",
+      "trip.site": "Déplacements sur ce site",
+      "trip.people": "Déplacements où le PO la voit"
     }
   },
   "processes": {
@@ -560,6 +573,14 @@
       "month": "mois",
       "quarter": "trimestre",
       "year": "année"
+    }
+  },
+  "trips": {
+    "states": {
+      "proposed": "proposé",
+      "confirmed": "confirmé",
+      "done": "fait",
+      "cancelled": "annulé"
     }
   },
   "mail": {

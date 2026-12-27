@@ -7,7 +7,7 @@
 //                            (PM folder only; --proposed instead of --owner: the PO accepts it on the page)
 //   node tools/pm.mjs add request "<title>" --requester <name> [--due …] [--project …]
 //   node tools/pm.mjs list <project|action|risk|request> [--project P<n>] [--owner <name>] [--late] [--all]
-//   node tools/pm.mjs list <person|team|app|process> [<words>…] [--project P<n>] [--stale] [--late]
+//   node tools/pm.mjs list <person|team|app|process|site|trip> [<words>…] [--project P<n>] [--stale] [--late]
 //   node tools/pm.mjs card <name>                   (one card, and everything that names it)
 //   node tools/pm.mjs process <name> [start | note "<text>" | done | failed | cancelled ["<text>"] | mode <draft|guided|alone>]
 //                            (how to do it now; with an action: writes the run, PM folder only)

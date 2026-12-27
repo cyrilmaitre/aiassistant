@@ -1,4 +1,4 @@
-// The cards: people, teams, applications and processes (processes.mjs), one file each in <docs>/cards/<folder>/<name>.md: a front matter, then a free text.
+// The cards: people, teams, applications, processes (processes.mjs), sites and trips (trips.mjs), one file each in <docs>/cards/<folder>/<name>.md: a front matter, then a free text.
 // A card names another one by its file name, and a project of the follow-up by its number. A new kind of card is one entry in
 // CARD_KINDS and its words in lang/<language>/vocab.json.
 import { basename } from 'node:path';
@@ -7,6 +7,7 @@ import { readFrontMatter } from './frontmatter.mjs';
 import { Problems } from './problems.mjs';
 import { checkProcess } from './processes.mjs';
 import { findSecrets } from './secrets.mjs';
+import { checkSite, checkTrip } from './trips.mjs';
 import { joinTrimmed, splitLines } from './text.mjs';
 import { isIsoDate } from './vocab.mjs';
 
@@ -14,19 +15,22 @@ export const CARDS_DIR = `${DOCS}/cards`;
 /** After this number of days, a card has to be checked again. */
 export const STALE_DAYS = 180;
 
-/** `texts` and `lists`: free values; `one` and `many`: links to a kind of card, or to a project. */
+/** `ages: false`: a card that is never to be checked again. `texts` and `lists`: free values; `one` and `many`: links to a kind of card, or to a project. */
 export const CARD_KINDS = {
   person: { folder: 'people', texts: ['role', 'site', 'email'], lists: ['aliases'], one: { reports_to: 'person' }, many: { teams: 'team', apps: 'app', projects: 'project' } },
   team: { folder: 'teams', texts: ['summary'], lists: [], one: { lead: 'person', parent: 'team' }, many: { apps: 'app', projects: 'project' } },
   app: { folder: 'apps', texts: ['summary'], lists: ['repos', 'links', 'access'], one: { team: 'team' }, many: { contacts: 'person', depends_on: 'app', projects: 'project' } },
   process: { folder: 'processes', required: ['mode'], texts: ['summary', 'mode', 'every', 'next', 'approved'], lists: ['links', 'access'], one: { owner: 'person' }, many: { contacts: 'person', apps: 'app', projects: 'project' } },
+  site: { folder: 'sites', required: ['timezone'], texts: ['summary', 'timezone', 'hours'], lists: ['days', 'holidays', 'aliases', 'links'], one: {}, many: {} },
+  trip: { folder: 'trips', ages: false, required: ['site', 'start', 'end', 'status'], texts: ['summary', 'start', 'end', 'status'], lists: [], one: { site: 'site' }, many: { people: 'person', projects: 'project' } },
 };
+const CHECKS = { process: checkProcess, site: checkSite, trip: checkTrip };
 const REQUIRED = ['name', 'title', 'checked'];
 const NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const URL_WITH_PASSWORD = /\/\/[^/\s:@]+:[^/\s@]+@/;
 
-const keysOf = ({ texts, lists, one, many, required = [] }) => Object.fromEntries([
-  ...REQUIRED.map((k) => [k, true]), ...[...texts, ...lists, ...Object.keys(one), ...Object.keys(many)].map((k) => [k, required.includes(k)])]);
+const keysOf = ({ texts, lists, one, many, required = [], ages = true }) => Object.fromEntries([
+  ...REQUIRED.map((k) => [k, k !== 'checked' || ages]), ...[...texts, ...lists, ...Object.keys(one), ...Object.keys(many)].map((k) => [k, required.includes(k)])]);
 
 function readCard(kind, path, text) {
   const problems = new Problems();
@@ -76,7 +80,7 @@ export function personOf(cards, owner) {
 }
 
 /** `today`: YYYY-MM-DD. */
-export const isStale = (card, today) => !isIsoDate(card.data.checked ?? '') || (Date.parse(today) - Date.parse(card.data.checked)) / 86400000 > STALE_DAYS;
+export const isStale = (card, today) => CARD_KINDS[card.kind].ages !== false && (!isIsoDate(card.data.checked ?? '') || (Date.parse(today) - Date.parse(card.data.checked)) / 86400000 > STALE_DAYS);
 
 /** The cards that hold every word of `query` and match the filters. */
 export function selectCards(cards, { kind = null, query = '', project = null, stale = false, today }) {
@@ -119,7 +123,7 @@ export function checkCards(cards, registers, problems) {
     problems.addAll(card.problems);
     checkValues(card, problems);
     checkSecrets(card, problems);
-    if (card.kind === 'process' && card.problems.errorCount === 0) checkProcess(card, problems);
+    if (card.problems.errorCount === 0) CHECKS[card.kind]?.(card, problems);
     for (const { key, kind, name } of linksOf(card)) {
       if (kind === 'project' ? !projects.has(name) : !findCard(cards, kind, name)) problems.error(card.path, card.lineOf[key] ?? 1, `${key}: unknown ${kind} ${name}`);
     }

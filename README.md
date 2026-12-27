@@ -13,6 +13,7 @@ No database, no account, no dependency: Node 22 or later, and git. Made for [Cla
 | `tools/pm.mjs` | checks the files, reserves the numbers, builds the start prompts, serves the page |
 | `tools/pm.mjs serve` | the page: questions, tests to do, merge requests, lots in progress, roadmap, graph, ideas; and the follow-up of projects, late actions and risks; and the directory of people, teams, applications and processes |
 | `tools/mail.mjs` | orders, dictated answers and questions by mail, from a phone; drafts for the requests of other people |
+| `tools/agenda.mjs` | your appointments, when people are free, and your trips, read from Outlook |
 | `tools/agents.mjs` | a menu that starts several agents in tmux and cleans after them (Linux) |
 | `tools/dispatch.mjs` | **experimental**: machines that take their work from git by themselves |
 | `.claude/skills/`, `.claude/agents/` | the working rules, for the agents |
@@ -88,6 +89,19 @@ In `aiassistant.json`:
 Other keys: `orders` (the word of the subject, `PM`), `max` (questions in a mail, `10`), `everySeconds` (`60`). Create the folder in your inbox, try with `node tools/mail.mjs check`, then ask your agent to watch the mails.
 
 It needs Windows and classic Outlook, started and signed in: the new Outlook has no such access. Outlook or your organisation may refuse it, or ask you each time. The messages taken are kept on your computer, in `<repository>-data-mail`, never in git; their text is erased `keepDataDays` days after they are dealt with. This part was tested with a simulated Outlook only.
+
+## Find a time, prepare a trip
+
+```
+node tools/agenda.mjs free Alex Sam --minutes 60
+node tools/agenda.mjs trip 2026-03-lyon
+```
+The first says when everybody is free, each in the working hours of their own site. The second prepares a trip: public holidays, who is there, free slots at local time, and what is open with each person. An agent then writes the topics and the schedule in the card of the trip.
+
+- It only reads: no appointment is created, nobody is invited.
+- Of other people it reads free, busy or away, never a subject or a reason, and it keeps nothing.
+- It needs classic Outlook and the setting `"mail": { "me": "<your address>" }`, like the mails. Try with `node tools/agenda.mjs check`. This part too was tested with a simulated Outlook only.
+- The public holidays are written in the card of each site; check them, and add the days of your organisation.
 
 ## Settings: `aiassistant.json`
 

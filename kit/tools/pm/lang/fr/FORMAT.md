@@ -221,3 +221,38 @@ Quand et pourquoi, en une phrase.
 - `alone` vaut pour les étapes telles que le PO les a approuvées (`approved` est leur empreinte). Quand elles changent, le processus redevient guidé jusqu'à une nouvelle approbation du PO.
 - Un passage : `- <date> — <état> — <note>`, le plus récent d'abord ; les états sont `en cours`, `fait`, `échec`, `annulé`. Un seul peut être en cours. `pm process <name> start`, `note`, `done`, `failed`, `cancelled` l'écrivent ; `done` avance aussi `next` et `checked`.
 - `pm process <name>` affiche comment le faire maintenant. L'accueil de la page montre les processus dont la date est venue et les passages en cours.
+
+## 12. Sites et déplacements
+Deux autres sortes de fiches (section 10). Un site, dans `<docs>/cards/sites/` :
+```
+---
+name: lyon
+title: Lyon
+timezone: Europe/Paris
+hours: 09:00-18:00
+days: [mon, tue, wed, thu, fri]
+holidays: [2026-05-01 Fête du Travail, 2026-07-14 Fête nationale]
+checked: 2026-01-14
+---
+Texte libre : comment entrer, où s'installer, qui appeler.
+```
+- `timezone` est obligatoire. Sans `hours` ou `days` : 09:00-18:00, du lundi au vendredi. `holidays` est une liste de `AAAA-MM-JJ nom` ; `aliases`, les autres noms du site.
+- Le `site` d'une personne est relié au site qui a ce titre, ce nom ou cet autre nom.
+
+Un déplacement du PO, dans `<docs>/cards/trips/` :
+```
+---
+name: 2026-03-lyon
+title: Lyon en mars
+site: lyon
+start: 2026-03-02
+end: 2026-03-04
+status: proposed
+people: [alex-martin]
+projects: [P3]
+---
+## Sujets
+## Programme
+```
+- `status` : `proposed` (proposé), `confirmed` (confirmé), `done` (fait) ou `cancelled` (annulé). 31 jours au plus. Un déplacement n'a pas de `checked`.
+- `node tools/agenda.mjs trip <nom>` le croise avec les agendas. Ce qu'il affiche sur les autres personnes n'est jamais recopié dans un fichier.

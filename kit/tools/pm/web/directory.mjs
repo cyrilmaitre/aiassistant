@@ -1,8 +1,9 @@
-// The directory: the cards of the people, teams, applications and processes, with a search; and the page of one card.
+// The directory: the cards of the people, teams, applications, processes, sites and trips, with a search; and the page of one card.
 import { backLinks, CARD_KINDS, findCard, isStale, personOf, selectCards, STALE_DAYS, titleOf } from '../cards.mjs';
 import { localDate } from '../numbering.mjs';
 import { isDue, processOf } from '../processes.mjs';
 import { allItems, isClosed } from '../registers.mjs';
+import { nextTrips, peopleOf, siteOf } from '../trips.mjs';
 import { vocab } from '../vocab.mjs';
 import { esc, inlineMd, md, page, t } from './layout.mjs';
 
@@ -38,6 +39,8 @@ const PROCESS_VALUES = {
 /** The values of one key, as links when they name something. */
 function valuesOf(snapshot, card, key) {
   if (card.kind === 'process' && Object.hasOwn(PROCESS_VALUES, key)) return PROCESS_VALUES[key](card);
+  if (card.kind === 'trip' && key === 'status') return [esc(vocab.trips.states[card.data.status] ?? card.data.status ?? '')];
+  if (card.kind === 'person' && key === 'site') { const site = siteOf(cardsOf(snapshot), card.data.site); if (site) return [cardLink(site)]; }
   const { one, many } = CARD_KINDS[card.kind];
   const kind = one[key] ?? many[key];
   return [card.data[key] ?? []].flat().filter((v) => v !== '').map((v) => (kind ? linkTo(snapshot, kind, v) : free(v)));
@@ -45,7 +48,7 @@ function valuesOf(snapshot, card, key) {
 const checkedCell = (card, today) => `<span${isStale(card, today) ? ' class="late"' : ''}>${esc(card.data.checked ?? '')}${isStale(card, today) ? ` · ${t('toRecheck')}` : ''}</span>`;
 
 /** The columns of each table: a key of the card, or a link from another card ("person.teams"). */
-const COLUMNS = { person: ['role', 'teams', 'reports_to', 'site', 'apps', 'projects'], team: ['lead', 'person.teams', 'apps', 'projects'], app: ['summary', 'team', 'contacts', 'projects'], process: ['mode', 'next', 'every', 'owner', 'apps'] };
+const COLUMNS = { person: ['role', 'teams', 'reports_to', 'site', 'apps', 'projects'], team: ['lead', 'person.teams', 'apps', 'projects'], app: ['summary', 'team', 'contacts', 'projects'], process: ['mode', 'next', 'every', 'owner', 'apps'], site: ['timezone', 'hours', 'holidays'], trip: ['site', 'start', 'end', 'status', 'people'] };
 
 function table(snapshot, kind, cards, today) {
   if (cards.length === 0) return none();
@@ -73,8 +76,9 @@ export function renderCard(snapshot, kind, name, { options = {}, now = new Date(
   const row = (label, values) => (values.length === 0 ? '' : `<tr><th>${esc(label)}</th><td>${values.join('<br>')}</td></tr>`);
   const own = [...texts, ...Object.keys(one), ...Object.keys(many), ...lists].map((key) => row(words.fields[key], valuesOf(snapshot, card, key)));
   const back = [...backLinks(cardsOf(snapshot), kind, name)].map(([key, from]) => row(words.back[key], from.map(cardLink)));
+  if (kind === 'site') back.push(row(words.titles.person, peopleOf(cardsOf(snapshot), card).map(cardLink)));
   const items = kind === 'person' ? allItems(snapshot.repo.registers).filter((i) => !isClosed(i) && personOf(cardsOf(snapshot), i.owner) === card) : [];
-  const body = `<h1>${esc(titleOf(card))}</h1><p><a href="/directory#${kind}">${esc(words.titles[kind])}</a> · ${t('colChecked')} ${checkedCell(card, localDate(now))} · <code>${esc(card.path)}</code></p>
+  const body = `<h1>${esc(titleOf(card))}</h1><p><a href="/directory#${kind}">${esc(words.titles[kind])}</a> · ${CARD_KINDS[kind].ages === false ? '' : `${t('colChecked')} ${checkedCell(card, localDate(now))} · `}<code>${esc(card.path)}</code></p>
 <table class="card"><tbody>${[...own, ...back].join('')}</tbody></table>
 ${md(snapshot, card.text)}
 ${kind === 'person' ? `<section id="items"><h2>${t('followUpTitle')}</h2>${items.length === 0 ? none() : `<ul>${items.map((i) => `<li><strong>${esc(i.id)}</strong> ${inlineMd(i.title)}${i.due ? ` <small>${esc(i.due)}</small>` : ''} ${i.project ? linkTo(snapshot, 'project', i.project) : ''}</li>`).join('')}</ul>`}</section>` : ''}`;
@@ -86,6 +90,13 @@ export function processesBlock(snapshot, now) {
   const due = cardsOf(snapshot).filter((c) => isDue(c, localDate(now)));
   if (due.length === 0) return '';
   return `<section id="processes"><h2><a href="/directory#process">${t('processesDue')}</a></h2><ul>${due.map((c) => `<li>${cardLink(c)} <small>${[...valuesOf(snapshot, c, 'next'), ...valuesOf(snapshot, c, 'mode')].join(' · ')}</small></li>`).join('')}</ul></section>`;
+}
+
+/** On the home page: the trips to come. */
+export function tripsBlock(snapshot, now) {
+  const trips = nextTrips(cardsOf(snapshot), localDate(now));
+  if (trips.length === 0) return '';
+  return `<section id="trips"><h2><a href="/directory#trip">${t('tripsNext')}</a></h2><ul>${trips.map((c) => `<li>${cardLink(c)} <small>${[esc(`${c.data.start} – ${c.data.end}`), ...valuesOf(snapshot, c, 'site'), ...valuesOf(snapshot, c, 'status')].join(' · ')}</small></li>`).join('')}</ul></section>`;
 }
 
 /** On the follow-up page of a project: its people, teams and applications. */

@@ -221,3 +221,38 @@ When and why, in a sentence.
 - `alone` holds for the steps as the PO approved them (`approved` is their fingerprint). When they change, the process is guided until the PO approves it again.
 - A run: `- <date> — <state> — <note>`, the latest first; the states are `in progress`, `done`, `failed`, `cancelled`. Only one may be in progress. `pm process <name> start`, `note`, `done`, `failed`, `cancelled` write it; `done` also moves `next` and `checked`.
 - `pm process <name>` prints how to do it now. The page shows on its home the processes whose date has come and the runs in progress.
+
+## 12. Sites and trips
+Two more kinds of cards (section 10). A site, in `<docs>/cards/sites/`:
+```
+---
+name: lyon
+title: Lyon
+timezone: Europe/Paris
+hours: 09:00-18:00
+days: [mon, tue, wed, thu, fri]
+holidays: [2026-05-01 Labour Day, 2026-07-14 National Day]
+checked: 2026-01-14
+---
+Free text: how to get in, where to sit, who to call.
+```
+- `timezone` is needed. Without `hours` or `days`: 09:00-18:00, Monday to Friday. `holidays` is a list of `YYYY-MM-DD name`; `aliases` other names of the site.
+- The `site` of a person is linked to the site with this title, name or alias.
+
+A trip of the PO, in `<docs>/cards/trips/`:
+```
+---
+name: 2026-03-lyon
+title: Lyon in March
+site: lyon
+start: 2026-03-02
+end: 2026-03-04
+status: proposed
+people: [alex-martin]
+projects: [P3]
+---
+## Topics
+## Schedule
+```
+- `status`: `proposed`, `confirmed`, `done` or `cancelled`. 31 days at most. A trip has no `checked`.
+- `node tools/agenda.mjs trip <name>` crosses it with the calendars. What it prints about other people is never copied into a file.

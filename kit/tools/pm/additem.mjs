@@ -13,7 +13,7 @@ const words = vocab.registers;
 const DEFAULTS = { project: { status: 'active', health: 'green' }, action: { status: 'toDo' }, risk: { status: 'open', level: 'medium' }, request: { status: 'toDo' } };
 
 function kindOf(name) {
-  if (!Object.hasOwn(KINDS, name ?? '')) throw new PmError(`the kind is one of: ${Object.keys(KINDS).join(', ')} (a person, a team, an app or a process is a card: write its file, FORMAT.md section 10)`);
+  if (!Object.hasOwn(KINDS, name ?? '')) throw new PmError(`the kind is one of: ${Object.keys(KINDS).join(', ')} (a person, a team, an app, a process, a site or a trip is a card: write its file, FORMAT.md section 10)`);
   return name;
 }
 

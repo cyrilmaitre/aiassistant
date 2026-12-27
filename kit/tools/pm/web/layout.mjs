@@ -28,14 +28,14 @@ export const statusLabel = (status) => vocab.ui.statusLabels[status] ?? status;
 
 export const lotUrl = (id) => `/lot/${encodeURIComponent(id)}`;
 
-const CARD_OF = { people: 'person', teams: 'team', apps: 'app', processes: 'process' };
+const CARD_OF = { people: 'person', teams: 'team', apps: 'app', processes: 'process', sites: 'site', trips: 'trip' };
 
 /** Renders markdown, rewriting links to lot files and cards into links to their pages. */
 export function md(snapshot, text) {
   const byFile = new Map((snapshot.repo?.lots ?? []).map((l) => [`${l.fileName}.md`, l.header.id]));
   const resolveLink = (url) => {
     const [path, hash] = url.split('#');
-    const card = /(?:^|\/)(people|teams|apps|processes)\/([\w-]+)\.md$/.exec(path);
+    const card = /(?:^|\/)(people|teams|apps|processes|sites|trips)\/([\w-]+)\.md$/.exec(path);
     if (card) return `/directory/${CARD_OF[card[1]]}/${card[2]}`;
     const id = byFile.get(path.split('/').pop());
     return id ? `${lotUrl(id)}${hash ? `#${hash}` : ''}` : url;

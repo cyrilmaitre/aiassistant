@@ -5,7 +5,7 @@ description: The cards of people, teams and applications (<docs>/cards/) - who l
 
 # Directory
 
-One file per person, team and application in `<docs>/cards/`, shown on the page `/directory`. Format: `tools/pm/lang/<language>/FORMAT.md`, section 10. Work from your PM folder (skill `lots`): `pm sync` → edit → `pm check` → commit → `pm push`.
+One file per person, team and application in `<docs>/cards/`, shown on the page `/directory`. Format: `tools/pm/lang/<language>/FORMAT.md`, section 10 (sites and trips: section 12, skill `agenda`). Work from your PM folder (skill `lots`): `pm sync` → edit → `pm check` → commit → `pm push`.
 
 ## Find
 - `node tools/pm.mjs list app <words>`, the same with `person` and `team`: the cards that hold every word.

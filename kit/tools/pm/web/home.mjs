@@ -1,6 +1,6 @@
 // The home page.
 import { TYPES } from '../config.mjs';
-import { processesBlock } from './directory.mjs';
+import { processesBlock, tripsBlock } from './directory.mjs';
 import { vocab } from '../vocab.mjs';
 import { isMergeQuestion, isOpen } from '../rules/questions.mjs';
 import { fingerprint } from '../answers-format.mjs';
@@ -129,6 +129,6 @@ function oldFormatBlock(snapshot) {
 
 export function renderHome(snapshot, { type = null, options = {}, now = new Date() } = {}) {
   if (snapshot.missing) return page({ title: t('title'), body: `<p class="error">${t('bannerMissingRef')}</p>`, snapshot, options, now });
-  const body = `<h1>${t('title')}</h1>${filterBar(type)}${problemsBlock(snapshot)}${machinesBlock(snapshot, now)}${section1(snapshot, type)}${type ? '' : `${followUpBlock(snapshot, now)}${processesBlock(snapshot, now)}`}${reportsBlock(snapshot, type)}${sectionsLists(snapshot, type)}${fixesBlock(snapshot, type)}${doneBlock(snapshot, type)}${oldFormatBlock(snapshot)}`;
+  const body = `<h1>${t('title')}</h1>${filterBar(type)}${problemsBlock(snapshot)}${machinesBlock(snapshot, now)}${section1(snapshot, type)}${type ? '' : `${followUpBlock(snapshot, now)}${processesBlock(snapshot, now)}${tripsBlock(snapshot, now)}`}${reportsBlock(snapshot, type)}${sectionsLists(snapshot, type)}${fixesBlock(snapshot, type)}${doneBlock(snapshot, type)}${oldFormatBlock(snapshot)}`;
   return page({ title: t('title'), body, snapshot, options, now });
 }

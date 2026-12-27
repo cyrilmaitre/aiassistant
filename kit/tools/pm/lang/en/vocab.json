@@ -396,7 +396,8 @@
     "colRequester": "Requester",
     "draftsReady": "Answers ready to send (drafts of the mailbox)",
     "processesDue": "Processes to do",
-    "processChanged": "the steps changed: to approve again"
+    "processChanged": "the steps changed: to approve again",
+    "tripsNext": "Trips to come"
   },
   "agents": {
     "look": "to look at",
@@ -500,7 +501,9 @@
       "person": "People",
       "team": "Teams",
       "app": "Applications",
-      "process": "Processes"
+      "process": "Processes",
+      "site": "Sites",
+      "trip": "Trips"
     },
     "fields": {
       "role": "Role",
@@ -524,7 +527,15 @@
       "every": "Every",
       "next": "Next date",
       "approved": "Approved steps",
-      "owner": "Owner"
+      "owner": "Owner",
+      "timezone": "Time zone",
+      "hours": "Working hours",
+      "days": "Working days",
+      "holidays": "Public holidays",
+      "start": "From",
+      "end": "To",
+      "status": "State",
+      "people": "People to see"
     },
     "back": {
       "person.reports_to": "Manages",
@@ -538,7 +549,9 @@
       "app.depends_on": "Used by",
       "process.owner": "Owner of the process",
       "process.contacts": "Contact for the process",
-      "process.apps": "Processes that use it"
+      "process.apps": "Processes that use it",
+      "trip.site": "Trips there",
+      "trip.people": "Trips where the PO sees them"
     }
   },
   "processes": {
@@ -560,6 +573,14 @@
       "month": "month",
       "quarter": "quarter",
       "year": "year"
+    }
+  },
+  "trips": {
+    "states": {
+      "proposed": "proposed",
+      "confirmed": "confirmed",
+      "done": "done",
+      "cancelled": "cancelled"
     }
   },
   "mail": {
