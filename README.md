@@ -103,3 +103,7 @@ git -C ~/git/management.git bundle create <backup folder>/management.bundle --al
 ## Work on the kit
 
 `kit/` is what the installer copies; `scaffold/` is created once in a project; `test/` stays here. Run the tests with `node test/run.mjs`. The two languages are in `kit/tools/pm/lang/`; the format of the files is in `FORMAT.md` there ([English](kit/tools/pm/lang/en/FORMAT.md), [French](kit/tools/pm/lang/fr/FORMAT.md)).
+
+## License
+
+[MIT](LICENSE). The installer copies the license with the kit, in `tools/pm/LICENSE`.
