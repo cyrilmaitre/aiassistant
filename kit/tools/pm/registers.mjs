@@ -1,4 +1,4 @@
-// The registers of the follow-up: projects, actions and risks, one file each in <docs>, one `###` block per entry:
+// The registers of the follow-up: projects, actions, risks and requests, one file each in <docs>, one `###` block per entry:
 //   ### A12 — Send the figures
 //   Date : 2026-01-14 · Status : to do · Owner : Alex · Due : 2026-01-20 · Project : P3
 //   Free text.
@@ -15,6 +15,7 @@ export const KINDS = {
   project: { letter: 'P', file: 'PROJECTS', required: ['date', 'status', 'health', 'owner'], optional: ['due'], values: { health: 'healths' }, closed: ['finished'] },
   action: { letter: 'A', file: 'ACTIONS', required: ['date', 'status', 'owner'], optional: ['due', 'project'], values: {}, closed: ['done', 'cancelled'] },
   risk: { letter: 'R', file: 'RISKS', required: ['date', 'status', 'level', 'owner'], optional: ['due', 'project'], values: { level: 'levels' }, closed: ['closed'] },
+  request: { letter: 'Q', file: 'REQUESTS', required: ['date', 'status', 'requester'], optional: ['owner', 'due', 'project'], values: {}, closed: ['answered', 'cancelled'] },
 };
 const words = vocab.registers;
 const keyOf = (map, label) => Object.keys(map).find((k) => map[k] === label) ?? null;
@@ -42,7 +43,7 @@ function readInfo(kind, line, where, problems) {
   // An entry proposed by an agent may still lack its owner: the PO names one when accepting it.
   for (const key of required) if (info[key] === undefined && !(key === 'owner' && status === 'proposed')) error(`"${label(key)}" is missing`);
   for (const key of ['date', 'due']) if (info[key] !== undefined && !isIsoDate(info[key])) error(`"${label(key)}" is not a date YYYY-MM-DD: ${info[key]}`);
-  const out = { date: info.date ?? null, status, owner: info.owner ?? null, due: info.due ?? null, project: info.project ?? null };
+  const out = { date: info.date ?? null, status, owner: info.owner ?? null, requester: info.requester ?? null, due: info.due ?? null, project: info.project ?? null };
   for (const [key, list] of Object.entries(values)) {
     out[key] = keyOf(words[list], info[key]);
     if (info[key] !== undefined && !out[key]) error(`invalid ${label(key)}: ${info[key]} (one of: ${Object.values(words[list]).join(', ')})`);
@@ -72,7 +73,7 @@ function readFile(kind, path, text, problems) {
   return items;
 }
 
-/** Every entry of every register: { project: [], action: [], risk: [] }. */
+/** Every entry of every register: { project: [], action: [], risk: [], request: [] }. */
 export function readRegisters(source, problems) {
   const paths = source.listFiles(DOCS);
   return Object.fromEntries(Object.keys(KINDS).map((kind) => [kind,

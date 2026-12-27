@@ -149,7 +149,8 @@
       "project": "project",
       "action": "action",
       "risk": "risk",
-      "newAction": "new-action"
+      "newAction": "new-action",
+      "request": "request"
     },
     "ideaActions": [
       "keep",
@@ -390,7 +391,10 @@
     "colName": "Name",
     "colChecked": "Checked on",
     "toRecheck": "to check again",
-    "staleCount": "{n} card(s) to check again (checked more than {days} days ago)"
+    "staleCount": "{n} card(s) to check again (checked more than {days} days ago)",
+    "requests": "Requests for information",
+    "colRequester": "Requester",
+    "draftsReady": "Answers ready to send (drafts of the mailbox)"
   },
   "agents": {
     "look": "to look at",
@@ -416,7 +420,8 @@
       "Level": "level",
       "Owner": "owner",
       "Due": "due",
-      "Project": "project"
+      "Project": "project",
+      "Requester": "requester"
     },
     "statuses": {
       "project": {
@@ -437,6 +442,13 @@
         "open": "open",
         "accepted": "accepted",
         "closed": "closed"
+      },
+      "request": {
+        "toDo": "to do",
+        "inProgress": "in research",
+        "draftReady": "draft ready",
+        "answered": "answered",
+        "cancelled": "cancelled"
       }
     },
     "healths": {
@@ -452,7 +464,8 @@
     "fileTitles": {
       "project": "Projects",
       "action": "Actions",
-      "risk": "Risks"
+      "risk": "Risks",
+      "request": "Requests for information"
     },
     "choices": {
       "proposed": [
@@ -472,6 +485,11 @@
       "risk": [
         "close",
         "accept the risk"
+      ],
+      "request": [
+        "answered",
+        "take it again",
+        "cancel"
       ]
     }
   },
@@ -510,6 +528,41 @@
       "app.team": "Applications of the team",
       "app.contacts": "Contact for",
       "app.depends_on": "Used by"
+    }
+  },
+  "mail": {
+    "marker": "--- Reply above this line ---",
+    "subject": "{n} question(s)",
+    "howTo": "Reply to this mail, for example by dictating: \"1 A, 2 B, 3 wait until Monday\". Or touch a button, then send.",
+    "nothing": "Nothing waits for you.",
+    "recommended": "recommended",
+    "otherAnswer": "Other answer",
+    "left": "{n} more on the page.",
+    "newsTitle": "To know",
+    "news": {
+      "late": "Late action",
+      "risk": "High risk",
+      "draft": "Answer to read again in your drafts"
+    },
+    "kinds": {
+      "question": "Question",
+      "merge": "Merge request",
+      "test": "Test to do",
+      "idea": "Proposed idea",
+      "action": "Proposed action",
+      "risk": "Proposed risk"
+    },
+    "numbers": {
+      "one": 1,
+      "two": 2,
+      "three": 3,
+      "four": 4,
+      "five": 5,
+      "six": 6,
+      "seven": 7,
+      "eight": 8,
+      "nine": 9,
+      "ten": 10
     }
   }
 }

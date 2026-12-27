@@ -5,7 +5,8 @@
 //   node tools/pm.mjs new-idea "<title>"            (PM folder only)
 //   node tools/pm.mjs add <project|action|risk> "<title>"… --owner <name> [--due <YYYY-MM-DD>] [--project P<n>] [--level …] [--health …]
 //                            (PM folder only; --proposed instead of --owner: the PO accepts it on the page)
-//   node tools/pm.mjs list <project|action|risk> [--project P<n>] [--owner <name>] [--late] [--all]
+//   node tools/pm.mjs add request "<title>" --requester <name> [--due …] [--project …]
+//   node tools/pm.mjs list <project|action|risk|request> [--project P<n>] [--owner <name>] [--late] [--all]
 //   node tools/pm.mjs list <person|team|app> [<words>…] [--project P<n>] [--stale]
 //   node tools/pm.mjs card <name>                   (one card, and everything that names it)
 //   node tools/pm.mjs sync | push                   (PM folder only)
@@ -28,7 +29,7 @@ import { COMMANDS } from './pm/commands.mjs';
 import { PmError } from './pm/pmerror.mjs';
 
 const DEFAULT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const VALUE_OPTIONS = ['ref', 'root', 'port', 'refresh-ms', 'poll-ms', 'agent', 'owner', 'due', 'project', 'level', 'health'];
+const VALUE_OPTIONS = ['ref', 'root', 'port', 'refresh-ms', 'poll-ms', 'agent', 'owner', 'requester', 'due', 'project', 'level', 'health'];
 const LIST_OPTIONS = ['allow-host'];
 const FLAG_OPTIONS = ['branch', 'write', 'no-fetch', 'resume', 'proposed', 'late', 'all', 'stale'];
 

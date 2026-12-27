@@ -67,7 +67,7 @@ function checkItem(entry, texts, problems) {
   return undefined;
 }
 
-const CHECKERS = { question: checkQuestion, merge: checkQuestion, test: checkTest, idea: checkIdea, project: checkItem, action: checkItem, risk: checkItem };
+const CHECKERS = { question: checkQuestion, merge: checkQuestion, test: checkTest, idea: checkIdea, project: checkItem, action: checkItem, risk: checkItem, request: checkItem };
 
 function lotIds(repo) {
   return new Set(repo.lots.map((l) => l.header.id));

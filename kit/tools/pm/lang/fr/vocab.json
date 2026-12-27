@@ -149,7 +149,8 @@
       "project": "projet",
       "action": "action",
       "risk": "risque",
-      "newAction": "nouvelle-action"
+      "newAction": "nouvelle-action",
+      "request": "demande"
     },
     "ideaActions": [
       "retenir",
@@ -390,7 +391,10 @@
     "colName": "Nom",
     "colChecked": "Vérifié le",
     "toRecheck": "à revoir",
-    "staleCount": "{n} fiche(s) à revoir (vérifiées il y a plus de {days} jours)"
+    "staleCount": "{n} fiche(s) à revoir (vérifiées il y a plus de {days} jours)",
+    "requests": "Demandes d'information",
+    "colRequester": "Demandeur",
+    "draftsReady": "Réponses prêtes à envoyer (brouillons de la boîte mail)"
   },
   "agents": {
     "look": "à regarder",
@@ -416,7 +420,8 @@
       "Niveau": "level",
       "Responsable": "owner",
       "Échéance": "due",
-      "Projet": "project"
+      "Projet": "project",
+      "Demandeur": "requester"
     },
     "statuses": {
       "project": {
@@ -437,6 +442,13 @@
         "open": "ouvert",
         "accepted": "accepté",
         "closed": "fermé"
+      },
+      "request": {
+        "toDo": "à traiter",
+        "inProgress": "en recherche",
+        "draftReady": "brouillon prêt",
+        "answered": "répondue",
+        "cancelled": "annulée"
       }
     },
     "healths": {
@@ -452,7 +464,8 @@
     "fileTitles": {
       "project": "Projets",
       "action": "Actions",
-      "risk": "Risques"
+      "risk": "Risques",
+      "request": "Demandes d'information"
     },
     "choices": {
       "proposed": [
@@ -472,6 +485,11 @@
       "risk": [
         "fermer",
         "accepter le risque"
+      ],
+      "request": [
+        "répondue",
+        "à reprendre",
+        "annuler"
       ]
     }
   },
@@ -510,6 +528,41 @@
       "app.team": "Applications de l'équipe",
       "app.contacts": "Référent de",
       "app.depends_on": "Utilisée par"
+    }
+  },
+  "mail": {
+    "marker": "--- Réponds au-dessus de cette ligne ---",
+    "subject": "{n} question(s)",
+    "howTo": "Réponds à ce mail, par exemple en dictant : « 1 A, 2 B, 3 attendre lundi ». Ou touche un bouton, puis envoie.",
+    "nothing": "Rien ne t’attend.",
+    "recommended": "recommandé",
+    "otherAnswer": "Autre réponse",
+    "left": "Il en reste {n} : elles sont sur la page.",
+    "newsTitle": "À savoir",
+    "news": {
+      "late": "Action en retard",
+      "risk": "Risque élevé",
+      "draft": "Réponse à relire dans tes brouillons"
+    },
+    "kinds": {
+      "question": "Question",
+      "merge": "Demande de fusion",
+      "test": "Test à faire",
+      "idea": "Idée proposée",
+      "action": "Action proposée",
+      "risk": "Risque proposé"
+    },
+    "numbers": {
+      "un": 1,
+      "deux": 2,
+      "trois": 3,
+      "quatre": 4,
+      "cinq": 5,
+      "six": 6,
+      "sept": 7,
+      "huit": 8,
+      "neuf": 9,
+      "dix": 10
     }
   }
 }

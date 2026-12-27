@@ -97,7 +97,7 @@ Note : liens, origine…
 Statuts : `à étudier`, `proposée` (le PO doit trancher : affichée sur l'accueil), `retenue → <lot>`, `écartée` (raison dans `Note`), `réalisée`. Une idée n'est jamais supprimée, son numéro jamais réutilisé (`pm new-idea`).
 
 ## 5. Qui écrit
-`<docs>/lots/`, `<docs>/fixes/`, `<docs>/<reports>/`, `<docs>/machines/`, `<docs>/ongoing/`, `<docs>/cards/`, `<docs>/LOTS*.md`, `<docs>/IDEAS*.md`, `<docs>/PROJECTS*.md`, `<docs>/ACTIONS*.md` et `<docs>/RISKS*.md` ne changent que sur `<main>`, depuis un dossier PM (un dossier git détaché sur `origin/<main>`), avec `pm sync` puis `pm push`. Une branche de travail n'y touche jamais (`pm check --branch`). `<docs>/LOTS.md` est généré par `pm index --write`.
+`<docs>/lots/`, `<docs>/fixes/`, `<docs>/<reports>/`, `<docs>/machines/`, `<docs>/ongoing/`, `<docs>/cards/`, `<docs>/LOTS*.md`, `<docs>/IDEAS*.md`, `<docs>/PROJECTS*.md`, `<docs>/ACTIONS*.md`, `<docs>/RISKS*.md` et `<docs>/REQUESTS*.md` ne changent que sur `<main>`, depuis un dossier PM (un dossier git détaché sur `origin/<main>`), avec `pm sync` puis `pm push`. Une branche de travail n'y touche jamais (`pm check --branch`). `<docs>/LOTS.md` est généré par `pm index --write`.
 
 ## 6. Commits
 Chaque commit de travail se termine par une ligne par tâche : `Lot-Task: app-05/T3`.
@@ -121,7 +121,7 @@ Ce que donne le bouton « Copier » de la page, à coller à un agent, qui le v�
 | Plus long que prévu.
 === fin ===
 ```
-Genres : `question`, `fusion`, `test` (`ok`, `ko` ou `partiel`), `idée` (`retenir`, `écarter` ou `plus tard`), `projet`, `action` et `risque` (`>>> action A12 [a1b2c3d4]`), `nouvelle-idée`, `nouvelle-action`, `remarque`. Les huit caractères sont une empreinte du texte source : une réponse à une question qui a changé depuis la copie est refusée.
+Genres : `question`, `fusion`, `test` (`ok`, `ko` ou `partiel`), `idée` (`retenir`, `écarter` ou `plus tard`), `projet`, `action`, `risque` et `demande` (`>>> action A12 [a1b2c3d4]`), `nouvelle-idée`, `nouvelle-action`, `remarque`. Les huit caractères sont une empreinte du texte source : une réponse à une question qui a changé depuis la copie est refusée.
 
 ## 8. Comptes rendus de fusion
 `<docs>/<reports>/AAAA-MM-JJ-<id>.md` (`-2`, `-3` pour un autre le même jour), 10 lignes au plus :
@@ -132,8 +132,8 @@ Lots : app-04 · Branche : lot-app-04-file-export · Fusion : 1a2b3c4d
 À essayer : ouvrir la liste et cliquer sur « Exporter ».
 ```
 
-## 9. Suivi : projets, actions et risques
-Trois fichiers, `<docs>/PROJECTS.md`, `<docs>/ACTIONS.md` et `<docs>/RISKS.md`. Un élément par `###`, sa ligne d'informations, puis du texte libre :
+## 9. Suivi : projets, actions, risques et demandes
+Quatre fichiers, `<docs>/PROJECTS.md`, `<docs>/ACTIONS.md`, `<docs>/RISKS.md` et `<docs>/REQUESTS.md` (les questions que des gens posent au PO). Un élément par `###`, sa ligne d'informations, puis du texte libre :
 ```
 ### P3 — Portail client
 Date : 2026-01-05 · Statut : actif · Santé : orange · Responsable : Alex · Échéance : 2026-03-01
@@ -146,12 +146,17 @@ Demandé en réunion le 14 janvier.
 ### R4 — Le fournisseur risque d'être en retard
 Date : 2026-01-14 · Statut : ouvert · Niveau : élevé · Responsable : Alex · Échéance : 2026-02-01 · Projet : P3
 Conséquence, et ce qui est fait.
+
+### Q5 — Depuis quand l'export existe-t-il ?
+Date : 2026-01-14 · Statut : brouillon prêt · Demandeur : Robin · Échéance : 2026-01-16 · Projet : P3
+Message m-1a2b3c4d. La réponse en une phrase, et ses sources.
 ```
 | | Statut | Autres champs (facultatifs entre crochets) |
 |---|---|---|
 | Projet `P` | `actif`, `suspendu`, `terminé` | `Santé` (`vert`, `orange`, `rouge`), `Responsable`, [`Échéance` : prochain jalon] |
 | Action `A` | `proposée`, `à faire`, `en cours`, `en attente`, `faite`, `annulée` | `Responsable`, [`Échéance`], [`Projet`] |
 | Risque `R` | `proposé`, `ouvert`, `accepté`, `fermé` | `Niveau` (`élevé`, `moyen`, `faible`), `Responsable`, [`Échéance` : prochaine revue], [`Projet`] |
+| Demande `Q` | `à traiter`, `en recherche`, `brouillon prêt`, `répondue`, `annulée` | `Demandeur`, [`Responsable`], [`Échéance`], [`Projet`] |
 
 - `Date` est le jour de la création. Un élément proposé peut ne pas avoir de responsable : il s'affiche sur l'accueil, où le PO le valide ou l'écarte.
 - Les numéros viennent de `pm add`, jamais réutilisés. Un élément n'est jamais supprimé, seulement fermé ; les anciens peuvent aller dans une archive (`ACTIONS-2026.md`).

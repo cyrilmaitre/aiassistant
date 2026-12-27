@@ -4,6 +4,7 @@ import { vocab } from '../vocab.mjs';
 import { isMergeQuestion, isOpen } from '../rules/questions.mjs';
 import { fingerprint } from '../answers-format.mjs';
 import { isFrameLine, LATEST_REPORTS } from '../reports.mjs';
+import { poTestLots, waitingLots } from '../waiting.mjs';
 import { followUpBlock, proposedItems } from './followup.mjs';
 import { allIdeas } from './ideaspage.mjs';
 import { machinesBlock } from './machines.mjs';
@@ -28,37 +29,12 @@ function questionItem(snapshot, lot, q) {
 ${md(snapshot, q.context)}${q.recommendation ? md(snapshot, q.recommendation) : ''}${box}</li>`;
 }
 
-function waitingLots(snapshot, type) {
-  const lots = snapshot.repo.lots.filter((l) => matches(l, type) && !['done', 'cancelled'].includes(l.header.status));
-  const rank = (l) => (l.header.status === 'in_progress' ? 0 : 1);
-  return lots.sort((a, b) => rank(a) - rank(b));
-}
-
-/**
- * The lots and fixes the PO can really try: `po_test: todo` and `done`,
- * or `in_progress` with at least one merge report in <docs>/<reports>/. Newest merge first: the
- * date of the latest report naming the lot, falling back to the `done` date of its file (lots
- * merged before the reports existed have none).
- */
-function poTestLots(snapshot, type) {
-  const mergeDate = new Map();
-  for (const r of snapshot.repo.reports ?? []) {
-    if (!r.date) continue;
-    for (const id of r.ids) if (!mergeDate.has(id)) mergeDate.set(id, r.date); // reports are newest first
-  }
-  const mergedAt = (l) => mergeDate.get(l.header.id) ?? (typeof l.header.done === 'string' ? l.header.done : '');
-  return snapshot.repo.lots
-    .filter((l) => matches(l, type) && l.header.po_test === 'todo'
-      && (l.header.status === 'done' || (l.header.status === 'in_progress' && mergeDate.has(l.header.id))))
-    .sort((a, b) => mergedAt(b).localeCompare(mergedAt(a)) || a.header.id.localeCompare(b.header.id));
-}
-
 function section1(snapshot, type) {
-  const lots = waitingLots(snapshot, type);
+  const lots = waitingLots(snapshot.repo).filter((l) => matches(l, type));
   const open = (kind) => lots.flatMap((lot) => lot.questions.filter(isOpen)
     .filter((q) => isMergeQuestion(q) === (kind === 'merge')).map((q) => ({ lot, q })));
   const list = (items) => (items.length === 0 ? `<p class="none">${t('none')}</p>` : `<ul>${items.map(({ lot, q }) => questionItem(snapshot, lot, q)).join('')}</ul>`);
-  const tests = poTestLots(snapshot, type).map((lot) => {
+  const tests = poTestLots(snapshot.repo).filter((l) => matches(l, type)).map((lot) => {
     const section = lot.sections.find((s) => s.key === 'poTry');
     const fp = section ? fingerprint(section.text) : '';
     const choices = vocab.ui.testChoices;

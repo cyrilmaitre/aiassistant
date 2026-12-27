@@ -5,7 +5,7 @@ description: Follow projects, actions and risks (PROJECTS.md, ACTIONS.md, RISKS.
 
 # Follow-up
 
-Three registers in `<docs>`, shown on the page `/follow-up`: projects (`P3`), actions (`A12`), risks (`R4`). Format: `tools/pm/lang/<language>/FORMAT.md`, section 9; its words are in the language of the settings. Work from your PM folder (skill `lots`): `pm sync` → edit → `pm check` → commit → `pm push`.
+Four registers in `<docs>`, shown on the page `/follow-up`: projects (`P3`), actions (`A12`), risks (`R4`), requests for information (`Q5`: skill `mail`). Format: `tools/pm/lang/<language>/FORMAT.md`, section 9; its words are in the language of the settings. Work from your PM folder (skill `lots`): `pm sync` → edit → `pm check` → commit → `pm push`.
 
 An action is one thing that one person does for a date. Work done by an agent on a branch is a lot; it may name its project (`project: P3` in its header).
 

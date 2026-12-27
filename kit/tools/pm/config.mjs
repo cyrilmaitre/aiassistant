@@ -11,7 +11,7 @@ export const LANGUAGES = ['en', 'fr'];
 export const MERGE_POLICIES = ['ask', 'auto'];
 const DEFAULTS = {
   project: '', language: 'en', mainBranch: 'main', docs: 'docs/pm', reports: 'reports', merge: 'ask', port: 8470, trailerSince: '',
-  buildFolders: [], keepDataDays: 10, minFreeMemGb: 3, types: {}, fixEndTasks: null, checks: {}, agents: {},
+  buildFolders: [], keepDataDays: 10, minFreeMemGb: 3, types: {}, fixEndTasks: null, checks: {}, agents: {}, mail: null,
 };
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isText = (v) => typeof v === 'string' && v.trim() !== '' && !/[\r\n]/.test(v);
@@ -34,7 +34,29 @@ const RULES = {
   fixEndTasks: [(v) => v === null || isTexts(v), 'a list of texts'],
   checks: [isObject, 'an object: { "quick": "<command>", "final": "<command>" }'],
   agents: [isObject, 'an object, one key per agent'],
+  mail: [(v) => v === null || isObject(v), 'an object (see the skill `mail`)'],
 };
+
+/** `me`: the address of the PO; `requests`: a folder of the mailbox ("" for none); `digestAt`: "08:00" for a mail every day, "" for none. */
+const MAIL_DEFAULTS = { me: '', transport: 'outlook', folder: '', orders: 'PM', requests: '', everySeconds: 60, digestAt: '', max: 10 };
+const MAIL_RULES = {
+  me: [(v) => isText(v) && /^[^\s@<>;,]+@[^\s@<>;,]+$/.test(v), 'the mail address of the PO'],
+  transport: [(v) => ['outlook', 'folder'].includes(v), 'outlook or folder'],
+  folder: [(v) => typeof v === 'string', 'a path (transport "folder" only)'],
+  orders: [(v) => isText(v) && /^[\p{L}\d]+$/u.test(v), 'one word, the start of the subject of an order'],
+  requests: [(v) => v === '' || isText(v), 'the name of a folder of the mailbox, or ""'],
+  everySeconds: [(v) => Number.isInteger(v) && v >= 10, 'a number of seconds, 10 at least'],
+  digestAt: [(v) => v === '' || /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(v), 'an hour like 08:00, or ""'],
+  max: [(v) => Number.isInteger(v) && v > 0 && v < 100, 'a number of questions, 1 to 99'],
+};
+
+function validateMail(raw, fail) {
+  for (const key of Object.keys(raw)) if (!Object.hasOwn(MAIL_DEFAULTS, key)) fail(`unknown key "mail.${key}"`);
+  const mail = { ...MAIL_DEFAULTS, ...raw };
+  for (const [key, [ok, expected]] of Object.entries(MAIL_RULES)) if (!ok(mail[key])) fail(`"mail.${key}" must be ${expected}`);
+  if (mail.transport === 'folder' && !isText(mail.folder)) fail('"mail.folder" is missing');
+  return mail;
+}
 
 /** Completes and checks a parsed configuration; throws a PmError that names the first wrong key. */
 export function validateSettings(raw) {
@@ -51,6 +73,7 @@ export function validateSettings(raw) {
   }
   for (const key of ['quick', 'final']) if (!isText(config.checks[key])) fail(`"checks.${key}" is missing: the command to run`);
   if (Object.keys(config.agents).length === 0) fail('"agents" needs at least one agent');
+  if (config.mail) config.mail = validateMail(config.mail, fail);
   return config;
 }
 

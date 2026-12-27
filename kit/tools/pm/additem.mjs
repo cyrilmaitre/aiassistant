@@ -1,4 +1,4 @@
-// `pm add <project|action|risk> "<title>"…`: appends entries to a register and reserves their numbers; `pm list` prints them.
+// `pm add <project|action|risk|request> "<title>"…`: appends entries to a register and reserves their numbers; `pm list` prints them.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadRepo } from './load.mjs';
@@ -10,7 +10,7 @@ import { makeSource } from './source.mjs';
 import { infoLabel, vocab } from './vocab.mjs';
 
 const words = vocab.registers;
-const DEFAULTS = { project: { status: 'active', health: 'green' }, action: { status: 'toDo' }, risk: { status: 'open', level: 'medium' } };
+const DEFAULTS = { project: { status: 'active', health: 'green' }, action: { status: 'toDo' }, risk: { status: 'open', level: 'medium' }, request: { status: 'toDo' } };
 
 function kindOf(name) {
   if (!Object.hasOwn(KINDS, name ?? '')) throw new PmError(`the kind is one of: ${Object.keys(KINDS).join(', ')} (a person, a team or an app is a card: write its file, FORMAT.md section 10)`);
@@ -26,11 +26,12 @@ export function addItems(root, kindName, titles, { values = {}, proposed = false
   if (proposed && !words.statuses[kind].proposed) throw new PmError(`--proposed does not apply to a ${kind}`);
   const allowed = [...required, ...optional];
   for (const key of Object.keys(values)) if (!allowed.includes(key)) throw new PmError(`--${key} does not apply to a ${kind}`);
-  if (!proposed && !values.owner) throw new PmError('--owner is needed (or --proposed, and the PO names the owner)');
+  if (required.includes('requester') && !values.requester) throw new PmError('--requester is needed: who asks');
+  if (required.includes('owner') && !proposed && !values.owner) throw new PmError('--owner is needed (or --proposed, and the PO names the owner)');
   const defaults = DEFAULTS[kind];
   const fields = { ...values, date: localDate(now), status: words.statuses[kind][proposed ? 'proposed' : defaults.status] };
   for (const [key, list] of Object.entries(lists)) fields[key] ??= words[list][defaults[key]];
-  const info = ['date', 'status', 'health', 'level', 'owner', 'due', 'project'].filter((k) => fields[k]).map((k) => `${infoLabel(words.infoKeys, k)} : ${fields[k]}`).join(' · ');
+  const info = ['date', 'status', 'health', 'level', 'requester', 'owner', 'due', 'project'].filter((k) => fields[k]).map((k) => `${infoLabel(words.infoKeys, k)} : ${fields[k]}`).join(' · ');
   const path = registerPath(kind);
   return reserveAndPush(root, (dir) => {
     const first = highestItemNumber(dir, kind) + 1;
@@ -42,7 +43,7 @@ export function addItems(root, kindName, titles, { values = {}, proposed = false
 }
 
 export function addCommand({ root, args, flags, values, out }) {
-  const picked = Object.fromEntries(['owner', 'due', 'project', 'level', 'health'].filter((k) => values[k] !== undefined).map((k) => [k, values[k]]));
+  const picked = Object.fromEntries(['owner', 'requester', 'due', 'project', 'level', 'health'].filter((k) => values[k] !== undefined).map((k) => [k, values[k]]));
   const { ids } = addItems(root, args[0], args.slice(1), { values: picked, proposed: flags.has('proposed') });
   out(`created and pushed ${ids.join(', ')}`);
   return 0;
@@ -53,7 +54,7 @@ export function listCommand({ root, ref, args, flags, values, out }) {
   const today = localDate();
   const items = selectItems(loadRepo(makeSource(root, ref)).registers[kind], { project: values.project, owner: values.owner, late: flags.has('late'), all: flags.has('all'), today });
   for (const i of items) {
-    const state = [words.statuses[kind][i.status], i.level && words.levels[i.level], i.health && words.healths[i.health], i.owner, i.due && `${i.due}${isLate(i, today) ? ' !' : ''}`, i.project];
+    const state = [words.statuses[kind][i.status], i.level && words.levels[i.level], i.health && words.healths[i.health], i.requester, i.owner, i.due && `${i.due}${isLate(i, today) ? ' !' : ''}`, i.project];
     out(`${i.id} — ${i.title} (${state.filter(Boolean).join(', ')})`);
   }
   out(`${items.length} ${kind}(s)`);

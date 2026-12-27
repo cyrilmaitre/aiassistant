@@ -12,6 +12,7 @@ No database, no account, no dependency: Node 22 or later, and git. Made for [Cla
 |---|---|
 | `tools/pm.mjs` | checks the files, reserves the numbers, builds the start prompts, serves the page |
 | `tools/pm.mjs serve` | the page: questions, tests to do, merge requests, lots in progress, roadmap, graph, ideas; and the follow-up of projects, late actions and risks; and the directory of people, teams and applications |
+| `tools/mail.mjs` | orders, dictated answers and questions by mail, from a phone; drafts for the requests of other people |
 | `tools/agents.mjs` | a menu that starts several agents in tmux and cleans after them (Linux) |
 | `tools/dispatch.mjs` | **experimental**: machines that take their work from git by themselves |
 | `.claude/skills/`, `.claude/agents/` | the working rules, for the agents |
@@ -50,7 +51,7 @@ node tools/pm.mjs add project "Customer portal" --owner Alex --due 2026-03-01
 node tools/pm.mjs add action "Send the figures" "Book the room" --owner Sam --due 2026-01-20 --project P1
 node tools/pm.mjs list action --late
 ```
-The kit does not connect to a mailbox or a chat: you give the text.
+The kit does not connect to a chat: you give the text. For mails, see below.
 
 ## Know who and what: the directory
 
@@ -60,6 +61,21 @@ node tools/pm.mjs list app invoice
 node tools/pm.mjs card invoice-api
 ```
 Tell an agent what you know, it writes the cards. Keep to facts about the work: information on people falls under privacy laws such as the GDPR. The format is in `FORMAT.md`, section 10.
+
+## Work from a phone, by mail
+
+When the page cannot be opened from your phone, your mailbox can do the work. The agent sends you the few questions that matter most, with lettered choices. You reply, also by dictating: "1 A, 2 B, 3 wait until Monday", or you touch a choice. The answers go through the same checks as the ones of the page; what is not clear is asked again. The page keeps everything else.
+
+- **An order**: write to yourself with a subject that starts with `PM`, for example "PM : send me the 10 most urgent questions of the portal". Only a message of your own account, known by the server, is an order.
+- **A request**: move a mail to the folder of the requests. An agent looks for the answer and leaves a **draft** in your mailbox; you read it and send it. The tool can write to you only.
+
+In `aiassistant.json`:
+```
+"mail": { "me": "you@example.com", "requests": "To analyse", "digestAt": "08:00" }
+```
+Other keys: `orders` (the word of the subject, `PM`), `max` (questions in a mail, `10`), `everySeconds` (`60`). Create the folder in your inbox, try with `node tools/mail.mjs check`, then ask your agent to watch the mails.
+
+It needs Windows and classic Outlook, started and signed in: the new Outlook has no such access. Outlook or your organisation may refuse it, or ask you each time. The messages taken are kept on your computer, in `<repository>-data-mail`, never in git; their text is erased `keepDataDays` days after they are dealt with. This part was tested with a simulated Outlook only.
 
 ## Settings: `aiassistant.json`
 
@@ -73,6 +89,7 @@ Tell an agent what you know, it writes the cards. Keep to facts about the work: 
 | `merge` | `ask`: an agent waits for your `go`; `auto`: it merges when everything is green | `ask` |
 | `port` | port of the page, one per project | `8470` |
 | `agents` | see below | |
+| `mail` | see "Work from a phone, by mail" | off |
 | `trailerSince` | date from which done tasks need a commit with `Lot-Task:` | `""` |
 | `buildFolders`, `keepDataDays`, `minFreeMemGb` | folders deleted at the end of a lot; age limit of the data folder; free memory needed by `dispatch` | `[]`, `10`, `3` |
 

@@ -65,5 +65,11 @@
       }
     }
   },
-  "trailerSince": "2026-12-14"
+  "trailerSince": "2026-12-14",
+  "mail": {
+    "me": "po@example.com",
+    "transport": "folder",
+    "folder": "/nowhere",
+    "requests": "A analyser"
+  }
 }

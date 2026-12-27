@@ -33,7 +33,7 @@ Every work commit ends with `Lot-Task: <id>/<Tn>`, one line per task. `pm merged
 |---|---|
 | `pm check [--branch]` | validates every file; `--branch`: also refuses the files a work branch must not touch |
 | `pm new`, `pm new-idea`, `pm sync`, `pm push` | the PM folder cycle |
-| `pm add`, `pm list` | projects, actions and risks (skill `follow-up`) |
+| `pm add`, `pm list` | projects, actions, risks and requests (skill `follow-up`) |
 | `pm list person`, `team` or `app`, `pm card <name>` | the cards (skill `directory`) |
 | `pm merged [<id>]` | which branches are merged, which done tasks are in `<main>` |
 | `pm answers check` | checks a block of answers read on the standard input |
