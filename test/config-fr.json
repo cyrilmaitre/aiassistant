@@ -1,0 +1,69 @@
+{
+  "project": "Sample Project",
+  "language": "fr",
+  "mainBranch": "main",
+  "docs": "assets",
+  "reports": "reports",
+  "merge": "auto",
+  "port": 8470,
+  "buildFolders": [
+    "target"
+  ],
+  "types": {
+    "app": {
+      "title": "L'application",
+      "endTasks": [
+        "Tests et `{finalCheck}` verts",
+        "Écran vérifié"
+      ]
+    },
+    "admin": {
+      "title": "Administration"
+    },
+    "pm": {
+      "title": "Gestion de projet"
+    },
+    "art": {
+      "title": "Dessins"
+    }
+  },
+  "checks": {
+    "quick": "npm run quick",
+    "final": "npm run final"
+  },
+  "agents": {
+    "claude": {
+      "command": [
+        "claude"
+      ],
+      "prompt": "argument",
+      "pmFolder": "pm-claude",
+      "headless": {
+        "command": [
+          "claude",
+          "-p",
+          "--settings",
+          "{settings}"
+        ],
+        "promptVia": "stdin"
+      }
+    },
+    "vibe": {
+      "command": [
+        "vibe"
+      ],
+      "prompt": "argument",
+      "pmFolder": "pm-vibe",
+      "fixesOnly": true,
+      "headless": {
+        "command": [
+          "vibe",
+          "--prompt-file",
+          "{prompt}"
+        ],
+        "promptVia": "file"
+      }
+    }
+  },
+  "trailerSince": "2026-12-14"
+}

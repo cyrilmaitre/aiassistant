@@ -1,0 +1,132 @@
+# Format des lots, des corrections et des idées
+
+Référence des fichiers lus et vérifiés par `tools/pm.mjs`. Un fichier qui ne respecte pas ce format est une erreur de `pm check`, jamais ignorée. `<docs>` est le dossier `docs` de `aiassistant.json`, `<main>` sa `mainBranch`, `<reports>` son `reports`.
+
+## 1. Noms
+- Un lot : `<docs>/lots/lot-<type>-<index>-<description>.md`. Une correction : `<docs>/fixes/fix-<index>-<description>.md`.
+  - `<type>` : une clé de `types` dans `aiassistant.json`. `<index>` : deux chiffres au moins, donné par `pm new`, jamais réutilisé.
+  - `<description>` : minuscules sans accent et tirets, 2 à 4 mots.
+- **Nom complet** = nom du fichier sans `.md` = nom de la branche. **Identifiant court** = `<type>-<index>` (`app-19`), dans les dépendances, les commits et les noms de dossiers. Une tâche : `app-19#T2`. Une question : `app-19#Q3`.
+- Seuls les fichiers `.md` posés directement dans ces dossiers sont lus. Un sous-dossier contient des annexes, non vérifiées.
+
+## 2. En-tête
+Entre deux lignes `---`, une ligne `clé: valeur` à la fois : texte simple, texte entre guillemets `"…"` (obligatoires s'il commence par `[` ou `"`), liste `[a, b]`, ou `""`. Pas de ligne vide, pas de commentaire. Une clé inconnue, en double ou absente est une erreur.
+
+| Clé | Valeur |
+|---|---|
+| `id`, `name` | identifiant court et nom complet, égaux au nom du fichier |
+| `title`, `summary` | le titre, et une phrase pour les listes |
+| `type` | un type de la configuration, ou `fix` |
+| `status` | `planned`, `ready`, `in_progress`, `done`, `on_hold`, `cancelled` |
+| `po_test` | `none`, `todo`, `ok`, `ko` |
+| `owner` | un agent de la configuration, ou `po` |
+| `branches` | liste des branches du lot |
+| `depends_on`, `soft_depends_on` | lots ou tâches : `[app-05, app-05#T3]` ; une dépendance souple ne bloque pas |
+| `waits` | texte libre : ce qui est attendu et n'est pas un lot, ou `""` |
+| `adr`, `aliases` | listes : décisions d'architecture, anciens noms (facultatifs pour une correction) |
+| `sources` | liste : `idée 33`, `PO 2026-01-13`… |
+| `created`, `done` | `AAAA-MM-JJ` ; `done` vaut `""` jusqu'à la fin |
+| `priority` | entier facultatif, plus petit = plus tôt |
+
+`planned` : écrit, pas prêt. `ready` : peut commencer. `in_progress` : une branche travaille. `on_hold` : suspendu par le PO. `done` : toutes les tâches faites, annulées ou déplacées, toutes les branches fusionnées dans `<main>`, aucune question ouverte. Le test du PO est suivi à part (`po_test`).
+
+Une dépendance forte vers un lot est satisfaite quand il est `done` ; vers une tâche, quand elle est `[x]` et dans `<main>`. Pas de cycle. Ordre de la feuille de route : dépendances, `priority`, numéro.
+
+## 3. Corps
+D'abord le titre : `# Lot <id> — <titre>` (`# Correction <id> — <titre>` pour une correction). Puis les sections, dans cet ordre :
+
+1. `## Tâches` — obligatoire, toujours la première
+2. `## Questions au PO` — obligatoire (« Aucune question ouverte. » s'il n'y en a pas)
+3. `## Constat` — obligatoire pour une correction : ce qui ne va pas, comment le reproduire
+4. `## But` — obligatoire pour un lot
+5. `## Décidé` — décisions du PO seulement, datées « PO AAAA-MM-JJ »
+6. `## Tests attendus`
+7. `## Ce que le PO doit pouvoir essayer` — obligatoire si `po_test` n'est pas `none`
+8. `## Hors de ce lot`
+9. `## Existant` — ce qui existe aujourd'hui, daté
+10. `## Journal` — une ligne `- AAAA-MM-JJ : …` par événement
+11. `## Notes`
+
+Les sections 3 à 11 sont du markdown libre, sans tableau de plus de 10 lignes (le mettre dans une annexe).
+
+### Tâches
+```
+### [x] T3 — Lecteur des fichiers
+Fait : 2026-01-14 · Branche : lot-app-01-first-screen · Commits : a1b2c3d
+Description libre, sur autant de lignes que voulu.
+```
+Identifiants `T1`, `T2`… et `F1`, `F2`… pour les tâches de fin (en dernier) ; jamais réutilisés, même après annulation.
+
+| Marque | État | La ligne d'informations exige |
+|---|---|---|
+| `[ ]` | prévue | — |
+| `[~]` | en cours | — |
+| `[x]` | faite | `Fait : AAAA-MM-JJ` |
+| `[-]` | annulée | `Annulée : AAAA-MM-JJ, raison` |
+| `[!]` | bloquée | `Bloquée : raison` |
+| `[>]` | déplacée | `Déplacée : app-06#T4` (une tâche qui existe) |
+
+La ligne d'informations suit le titre : des champs `Clé : valeur` (une espace de chaque côté des deux-points) séparés par ` · `. Autres clés : `Branche`, `Commits`, `Attend` (`app-05#T3`), `Test du PO` (`oui`), `Ancien`.
+
+« Dans `<main>` » est calculé, jamais écrit : `[x]` et au moins un commit de `<main>` avec la ligne `Lot-Task: <id>/<Tn>`.
+
+### Questions
+```
+### Q2 — Couleur du bouton
+Type : question · Tâche : T4
+Contexte libre : les faits, pour que le PO choisisse sans chercher.
+- **A** : bleu.
+- **B** : rouge.
+- **C** : la couleur de la page.
+Recommandation : A. C'est la couleur des autres boutons.
+Réponse (PO 2026-01-14) : oui, bleu.
+```
+- Ligne d'informations obligatoire : `Type : question` ou `Type : fusion`, et `Tâche : T4` ou `Tâche : lot`. Facultatif : `Branche` (pour une fusion), `Suite de : Q1`, `Ancien`.
+- Trois propositions et une recommandation qui en nomme une. Une question `fusion` n'a ni l'une ni l'autre : sa réponse est `go` ou `pas encore`.
+- `Réponse (PO AAAA-MM-JJ) : …` vient en dernier, recopiée mot pour mot. Sans elle, la question est ouverte. Une question rouverte devient une nouvelle question, avec `Suite de : Q<n>`.
+
+## 4. Idées
+Un seul fichier, `<docs>/IDEAS.md` :
+```
+### 56 — Historique des exports
+Date : 2026-01-13 · Statut : retenue → app-19
+Texte de l'idée.
+Note : liens, origine…
+```
+Statuts : `à étudier`, `proposée` (le PO doit trancher : affichée sur l'accueil), `retenue → <lot>`, `écartée` (raison dans `Note`), `réalisée`. Une idée n'est jamais supprimée, son numéro jamais réutilisé (`pm new-idea`).
+
+## 5. Qui écrit
+`<docs>/lots/`, `<docs>/fixes/`, `<docs>/<reports>/`, `<docs>/machines/`, `<docs>/ongoing/`, `<docs>/LOTS*.md` et `<docs>/IDEAS*.md` ne changent que sur `<main>`, depuis un dossier PM (un dossier git détaché sur `origin/<main>`), avec `pm sync` puis `pm push`. Une branche de travail n'y touche jamais (`pm check --branch`). `<docs>/LOTS.md` est généré par `pm index --write`.
+
+## 6. Commits
+Chaque commit de travail se termine par une ligne par tâche : `Lot-Task: app-05/T3`.
+
+## 7. Bloc des réponses
+Ce que donne le bouton « Copier » de la page, à coller à un agent, qui le vérifie avec `pm answers check` :
+```
+=== Réponses du PO — 2026-01-14 08:12 — origin/main c07e5ca ===
+>>> question app-05#Q3 [a1b2c3d4]
+| OK pour la recommandation.
+>>> fusion app-05#Q7 [0f1e2d3c]
+| go
+>>> test app-05 [9a8b7c6d]
+| partiel
+| L'écran s'affiche, mais le titre est coupé.
+>>> idée 56 [5e4d3c2b]
+| retenir
+>>> nouvelle-idée
+| Un son quand un export est prêt.
+>>> remarque app-05
+| Plus long que prévu.
+=== fin ===
+```
+Genres : `question`, `fusion`, `test` (`ok`, `ko` ou `partiel`), `idée` (`retenir`, `écarter` ou `plus tard`), `nouvelle-idée`, `remarque`. Les huit caractères sont une empreinte du texte source : une réponse à une question qui a changé depuis la copie est refusée.
+
+## 8. Comptes rendus de fusion
+`<docs>/<reports>/AAAA-MM-JJ-<id>.md` (`-2`, `-3` pour un autre le même jour), 10 lignes au plus :
+```
+# app-04 — Export dans un fichier
+Lots : app-04 · Branche : lot-app-04-file-export · Fusion : 1a2b3c4d
+- Ce qui a changé, en quelques lignes.
+À essayer : ouvrir la liste et cliquer sur « Exporter ».
+```

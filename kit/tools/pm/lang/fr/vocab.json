@@ -1,0 +1,374 @@
+{
+  "lotTitlePrefix": "Lot",
+  "sections": [
+    {
+      "key": "tasks",
+      "title": "Tâches",
+      "kinds": [
+        "lot",
+        "fix"
+      ]
+    },
+    {
+      "key": "questions",
+      "title": "Questions au PO",
+      "kinds": [
+        "lot",
+        "fix"
+      ]
+    },
+    {
+      "key": "finding",
+      "title": "Constat",
+      "kinds": [
+        "fix"
+      ]
+    },
+    {
+      "key": "goal",
+      "title": "But",
+      "kinds": [
+        "lot"
+      ]
+    },
+    {
+      "key": "decided",
+      "title": "Décidé",
+      "kinds": [
+        "lot",
+        "fix"
+      ]
+    },
+    {
+      "key": "tests",
+      "title": "Tests attendus",
+      "kinds": [
+        "lot"
+      ]
+    },
+    {
+      "key": "poTry",
+      "title": "Ce que le PO doit pouvoir essayer",
+      "kinds": [
+        "lot"
+      ]
+    },
+    {
+      "key": "outOfScope",
+      "title": "Hors de ce lot",
+      "kinds": [
+        "lot"
+      ]
+    },
+    {
+      "key": "existing",
+      "title": "Existant",
+      "kinds": [
+        "lot"
+      ]
+    },
+    {
+      "key": "journal",
+      "title": "Journal",
+      "kinds": [
+        "lot",
+        "fix"
+      ]
+    },
+    {
+      "key": "notes",
+      "title": "Notes",
+      "kinds": [
+        "lot"
+      ]
+    }
+  ],
+  "requiredSections": {
+    "lot": [
+      "tasks",
+      "questions",
+      "goal"
+    ],
+    "fix": [
+      "tasks",
+      "questions",
+      "finding"
+    ]
+  },
+  "taskInfoKeys": {
+    "Fait": "done",
+    "Annulée": "cancelled",
+    "Bloquée": "blocked",
+    "Déplacée": "moved",
+    "Branche": "branch",
+    "Commits": "commits",
+    "Attend": "waitsFor",
+    "Test du PO": "poTest",
+    "Ancien": "former"
+  },
+  "questionInfoKeys": {
+    "Type": "type",
+    "Tâche": "task",
+    "Branche": "branch",
+    "Suite de": "follows",
+    "Ancien": "former"
+  },
+  "questionTypes": [
+    "question",
+    "fusion"
+  ],
+  "lotTaskTarget": "lot",
+  "recommendationLabel": "Recommandation",
+  "answerPattern": "^Réponse \\(PO (\\d{4}-\\d{2}-\\d{2})\\) :[ \\t]*(.*)$",
+  "answerPrefix": "Réponse",
+  "poTestYes": "oui",
+  "ideaInfoKeys": {
+    "Date": "date",
+    "Statut": "status"
+  },
+  "ideaNoteLabel": "Note",
+  "ideaStatuses": {
+    "toStudy": "à étudier",
+    "proposed": "proposée",
+    "retained": "retenue",
+    "dismissed": "écartée",
+    "done": "réalisée"
+  },
+  "ideaRetainedArrow": "→",
+  "fixTitlePrefix": "Correction",
+  "answers": {
+    "title": "Réponses du PO",
+    "end": "fin",
+    "kinds": {
+      "question": "question",
+      "merge": "fusion",
+      "test": "test",
+      "idea": "idée",
+      "newIdea": "nouvelle-idée",
+      "remark": "remarque"
+    },
+    "ideaActions": [
+      "retenir",
+      "écarter",
+      "plus tard"
+    ]
+  },
+  "templates": {
+    "placeholderTask": "À définir",
+    "noOpenQuestion": "Aucune question ouverte.",
+    "toWrite": "À écrire.",
+    "fixTitlePrefix": "Correction",
+    "ideasFileTitle": "Idées",
+    "ideaText": "À préciser.",
+    "endTasks": {
+      "lot": [
+        "`{finalCheck}` vert",
+        "Documentation à jour"
+      ],
+      "fix": [
+        "Test qui reproduit le défaut, en échec avant la correction",
+        "`{finalCheck}` vert"
+      ]
+    }
+  },
+  "index": {
+    "generated": "Fichier généré par `node tools/pm.mjs index`, ne pas modifier.",
+    "title": "Lots",
+    "columns": [
+      "Lot",
+      "Sujet",
+      "Attend",
+      "Statut"
+    ],
+    "soft": "souple",
+    "openFixes": "Corrections ouvertes"
+  },
+  "mergeReport": {
+    "lots": "Lots",
+    "branch": "Branche",
+    "merge": "Fusion",
+    "toTry": "À essayer"
+  },
+  "prompt": {
+    "subjectOne": "du lot {id} — {title} —",
+    "subjectMany": "des fiches {ids}, traitées ensemble,",
+    "trailerMany": "<id de la fiche>",
+    "merge": {
+      "auto": "Fusion dans `{main}` sans demander : quand le projet compile, que `{finalCheck}` est vert (une fois, branche à jour de `origin/{main}`), que le résultat a été lancé et essayé, et que `node tools/pm.mjs check --branch` est propre, fusionne toi-même en suivant « Merge » du skill orchestrator, puis écris le compte rendu. Exception : une fiche qui porte une question de type `fusion` attend la réponse `go` du PO.",
+      "ask": "Jamais de fusion dans `{main}` sans le go du PO : quand `{finalCheck}` est vert (une fois, branche à jour de `origin/{main}`) et que le résultat a été lancé et essayé, écris dans la fiche une question `Type : fusion`, `Branche : {branch}`, et attends la réponse `go` écrite dans la fiche ou collée par le PO. Ensuite, fusionne en suivant « Merge » du skill orchestrator et écris le compte rendu."
+    },
+    "mergeEnd": {
+      "auto": "Tu dois rendre un état stable, fusionné dans `{main}`. Si une partie résiste vraiment, retire-la de la branche ou coupe-la proprement, note-la dans la fiche, et fusionne le reste. Des questions pour le PO n'empêchent pas la fusion : écris-les dans la fiche ; le lot reste `in_progress`.",
+      "ask": "Tu ne fusionnes que si la fiche contient déjà la réponse `go` du PO à la question de fusion. Sinon : pousse une branche stable et vérifiée, écris la question de fusion dans la fiche, et termine avec le résultat `questions`. Une session de reprise fusionnera après le go."
+    }
+  },
+  "ui": {
+    "title": "Lots et idées",
+    "navHome": "Accueil",
+    "machinesTitle": "Machines",
+    "machines": {
+      "states": {
+        "running": "au travail",
+        "idle": "libre",
+        "offline": "hors ligne",
+        "never": "pas encore installé"
+      },
+      "infos": {
+        "waiting": "en attente d'un autre lot",
+        "memory": "pas assez de mémoire libre",
+        "limit": "limite d'utilisation atteinte, nouvel essai toutes les 30 minutes",
+        "login": "connexion de l'agent expirée",
+        "relaunched": "session relancée après un arrêt",
+        "mainRed": "lot retenu, {main} est rouge"
+      },
+      "results": {
+        "done": "fini",
+        "questions": "fusionné, des questions ou une partie restent",
+        "blocked": "bloqué, pas fusionné"
+      },
+      "manual": {
+        "login": "Reconnecter l'agent de {slot} : il ne peut plus travailler.",
+        "loginSoon": "Reconnecter bientôt l'agent de {slot} : sa connexion va expirer (vu pendant la dernière session)."
+      }
+    },
+    "ago": "il y a {n}",
+    "slotSince": "commencé",
+    "slotSeen": "vu",
+    "slotNext": "Ensuite :",
+    "byHand": "À faire à la main",
+    "startPrompt": "Prompt de démarrage",
+    "copyPrompt": "Copier",
+    "navGraph": "Graphe",
+    "navIdeas": "Idées",
+    "ideasTitle": "Toutes les idées",
+    "allIdeasLink": "Toutes les idées ({n})",
+    "filter": "Filtre :",
+    "all": "tous",
+    "none": "Aucun.",
+    "type": "Type",
+    "bannerRead": "lu à {time}",
+    "bannerMissingRef": "Référence introuvable",
+    "bannerFetchFailed": "échec de git fetch",
+    "bannerStale": "lecture de plus de 10 minutes",
+    "bannerErrors": "pm check : {count} erreur(s)",
+    "waiting": "Ce qui m'attend",
+    "mergeReports": "Derniers comptes rendus de fusion",
+    "reportToTry": "À essayer :",
+    "openQuestions": "Questions ouvertes",
+    "mergeRequests": "Demandes de fusion",
+    "poTests": "Tests du PO à faire",
+    "proposedIdeas": "Idées proposées",
+    "newIdea": "Nouvelle idée",
+    "toTry": "Ce que le PO doit pouvoir essayer",
+    "inProgress": "En cours",
+    "ready": "Prêts à démarrer",
+    "readyExcept": "Prêts sauf des questions",
+    "readyExceptN": "prêt sauf {n} question(s)",
+    "blocked": "Bloqués",
+    "roadmap": "Feuille de route",
+    "done": "Faits",
+    "fixes": "Corrections",
+    "errors": "Erreurs de pm check (fichiers affichés bruts)",
+    "oldFormat": "Fichiers hors format (non lus)",
+    "noCurrentTask": "aucune tâche en cours",
+    "currentTask": "tâche en cours :",
+    "merged": "fusionnée",
+    "notMerged": "non fusionnée, {n} commit(s) d'avance",
+    "branchMissing": "introuvable",
+    "column": "colonne {n}",
+    "reasonOnHold": "suspendu par le PO",
+    "reasonDependency": "attend {ref}",
+    "reasonTask": "tâche {task} bloquée : {text}",
+    "graphHelp": "Colonne 1 : peut démarrer maintenant. Flèche : attend le lot visé. Pointillé : dépendance souple. Clic : page du lot.",
+    "showDone": "Afficher les lots faits",
+    "hideDone": "Masquer les lots faits",
+    "poTestLabel": "test du PO :",
+    "ownerLabel": "responsable :",
+    "branches": "Branches",
+    "dependsOn": "Attend",
+    "softDependsOn": "Dépendances souples",
+    "waits": "En attente de",
+    "tasks": "Tâches",
+    "questions": "Questions au PO",
+    "colState": "État",
+    "colId": "Id",
+    "colTitle": "Titre",
+    "colQuestions": "Questions",
+    "answered": "répondue le {date}",
+    "remark": "Remarque sur le lot",
+    "answerPlaceholder": "Réponse",
+    "okRecommendation": "OK pour la recommandation",
+    "mergeGo": "go",
+    "mergeNotYet": "pas encore",
+    "testChoices": [
+      "ok",
+      "ko",
+      "partiel"
+    ],
+    "copy": "Copier",
+    "clearApplied": "Vider les appliqués",
+    "clearAll": "Tout vider",
+    "confirmClearAll": "Supprimer tous les brouillons ?",
+    "drafts": "Brouillons",
+    "copyOutput": "Bloc des réponses à coller à un agent",
+    "hideOutput": "Masquer le bloc",
+    "draftKinds": {
+      "question": "question",
+      "merge": "fusion",
+      "test": "test du PO",
+      "idea": "idée",
+      "newIdea": "nouvelle idée",
+      "remark": "remarque"
+    },
+    "copyExcluded": "{n} brouillon(s) non copié(s)",
+    "updateAvailable": "Mise à jour disponible.",
+    "reload": "Recharger",
+    "draftCount": "{n} brouillon(s) à copier sur {total}",
+    "stateActive": "à copier",
+    "stateApplied": "appliqué",
+    "stateChanged": "question changée",
+    "stateUnknown": "cible inconnue",
+    "statusLabels": {
+      "planned": "prévu",
+      "ready": "prêt",
+      "in_progress": "en cours",
+      "done": "fait",
+      "on_hold": "en pause",
+      "cancelled": "annulé"
+    },
+    "poTestLabels": {
+      "none": "aucun",
+      "todo": "à faire",
+      "ok": "ok",
+      "ko": "ko"
+    },
+    "dayUnit": "j",
+    "mainGreen": "{main} est vert",
+    "mainRed": "{main} est rouge ({n} contrôle(s) de suite)",
+    "mainFrozen": "Les machines ne prennent plus que des corrections",
+    "mainUnknown": "État de {main} : aucun contrôle publié pour l'instant.",
+    "inMain": "dans {main}",
+    "inMainLabels": {
+      "yes": "oui",
+      "no": "non",
+      "?": "?",
+      "-": "-"
+    }
+  },
+  "agents": {
+    "look": "à regarder",
+    "gone": "disparue (à regarder)",
+    "stopped": "arrêtée",
+    "running": "en cours",
+    "unknown": "inconnue",
+    "none": "aucune session",
+    "footer": "place libre : {free} Go · à regarder : {look}",
+    "mergeRunning": " · fusion en cours : {owner}",
+    "cleanedLook": "{name} : à regarder ({reasons})"
+  },
+  "dispatch": {
+    "alreadyDone": "déjà fait",
+    "stopped": "la session s'est arrêtée deux fois sans donner de résultat ; son journal est sur la machine",
+    "secret": "note retirée (elle ressemblait à un secret)"
+  }
+}
