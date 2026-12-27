@@ -6,6 +6,7 @@ import { readLot } from './lot.mjs';
 import { readMachines } from './machines.mjs';
 import { readOngoing } from './ongoing.mjs';
 import { Problems } from './problems.mjs';
+import { readRegisters } from './registers.mjs';
 import { readReports } from './reports.mjs';
 
 export const LOTS_DIR = `${DOCS}/lots`;
@@ -27,7 +28,7 @@ function readItem(source, path, kind, problems) {
 
 /**
  * Reads all lot and idea files.
- * Returns { lots, oldLotFiles, ideaFiles, oldIdeaFiles, reports, machines, ongoing, problems } (reader problems only).
+ * Returns { lots, oldLotFiles, ideaFiles, oldIdeaFiles, registers, reports, machines, ongoing, problems } (reader problems only).
  */
 export function loadRepo(source) {
   const problems = new Problems();
@@ -50,5 +51,5 @@ export function loadRepo(source) {
     const file = readIdeaFile(path, source.readFile(path) ?? '', problems);
     (file.format === 'old' ? oldIdeaFiles : ideaFiles).push(file.format === 'old' ? path : file);
   }
-  return { lots, oldLotFiles, ideaFiles, oldIdeaFiles, reports: readReports(source), machines: readMachines(source), ongoing: readOngoing(source), problems };
+  return { lots, oldLotFiles, ideaFiles, oldIdeaFiles, registers: readRegisters(source, problems), reports: readReports(source), machines: readMachines(source), ongoing: readOngoing(source), problems };
 }

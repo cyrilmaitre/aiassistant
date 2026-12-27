@@ -5,6 +5,7 @@ import { checkHeader, checkUniqueIds } from './header.mjs';
 import { checkIdeas } from './ideas.mjs';
 import { checkMachines } from '../machines.mjs';
 import { checkOngoing } from '../ongoing.mjs';
+import { checkRegisters } from '../registers.mjs';
 import { checkReports } from '../reports.mjs';
 import { checkQuestions } from './questions.mjs';
 import { indexLots } from './refs.mjs';
@@ -25,6 +26,7 @@ export function applyRules(root, repo, problems, checkedRef = 'HEAD') {
   }
   checkDependencies(repo.lots, byId, problems);
   checkIdeas(repo.ideaFiles, byId, repo.lots, problems);
+  checkRegisters(repo.registers, repo.lots, problems);
   checkReports(repo.reports ?? [], byId, problems);
   checkMachines(repo.machines ?? [], problems);
   checkOngoing(repo.ongoing ?? { orders: [], status: [] }, repo.machines ?? [], byId, problems);

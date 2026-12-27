@@ -3,7 +3,7 @@
 export const HEADER_KEYS = {
   id: true, name: true, title: true, summary: true, type: true, status: true, po_test: true,
   owner: true, branches: true, depends_on: true, soft_depends_on: true, waits: true, adr: true,
-  sources: true, aliases: true, created: true, done: true, priority: false,
+  sources: true, aliases: true, created: true, done: true, priority: false, project: false,
 };
 
 /** Keys that a fix does not have to write. */

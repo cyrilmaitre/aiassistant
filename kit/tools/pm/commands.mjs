@@ -1,6 +1,7 @@
 // The commands of tools/pm.mjs. Each takes a context and returns the exit code.
 import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { addCommand, listCommand } from './additem.mjs';
 import { checkAnswers } from './answers.mjs';
 import { runCheck } from './check.mjs';
 import { DOCS, MAIN, settings } from './config.mjs';
@@ -143,4 +144,4 @@ function config({ args, out }) {
   return 0;
 }
 
-export const COMMANDS = { setup, config,  serve, check, new: create, 'new-idea': createIdea, sync: syncCommand, push, merged, answers, index, prompt, machine: machineCommand };
+export const COMMANDS = { setup, config, add: addCommand, list: listCommand,  serve, check, new: create, 'new-idea': createIdea, sync: syncCommand, push, merged, answers, index, prompt, machine: machineCommand };

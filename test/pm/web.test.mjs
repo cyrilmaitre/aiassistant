@@ -93,7 +93,7 @@ test('home: sections come in order and hold the right items', async () => {
     assert.match(waiting, /Idées proposées<\/h3><ul><li><strong>#1<\/strong> Proposed idea/);
     assert.ok(!waiting.includes('Studied idea'));
     assert.match(waiting, /<a href="\/ideas">Toutes les idées \(5\)<\/a>/);
-    assert.match(text, /<nav><a href="\/">Accueil<\/a> <a href="\/ideas">Idées<\/a> <a href="\/graph">/);
+    assert.match(text, /<nav><a href="\/">Accueil<\/a> <a href="\/follow-up">Suivi<\/a> <a href="\/ideas">Idées<\/a> <a href="\/graph">/);
     assert.match(part('<section id="in-progress">', '<section id="ready">'), /app-01[\s\S]*tâche en cours : T2 Running/);
     const ready = part('<section id="ready">', '<section id="blocked">');
     assert.match(ready, /app-03/);

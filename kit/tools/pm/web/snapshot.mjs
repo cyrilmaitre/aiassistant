@@ -5,6 +5,7 @@ import { runCheck } from '../check.mjs';
 import { gitResult, tryGit } from '../git.mjs';
 import { mergedReport } from '../merged.mjs';
 import { planRepo } from '../planning.mjs';
+import { isClosed } from '../registers.mjs';
 import { MAIN_REF } from '../rules/gitrules.mjs';
 import { isMergeQuestion } from '../rules/questions.mjs';
 import { gitSource } from '../source.mjs';
@@ -31,6 +32,7 @@ export function buildTargets(repo) {
     const open = ['toStudy', 'proposed'].includes(idea.status?.kind);
     out.push({ kind: 'idea', target, fp: fingerprint(idea.sourceText), applied: !open });
   }
+  for (const [target, item] of texts.items) out.push({ kind: item.kind, target, fp: fingerprint(item.sourceText), applied: isClosed(item) });
   return out;
 }
 

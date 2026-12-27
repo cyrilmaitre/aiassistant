@@ -55,7 +55,7 @@ export function banner(snapshot, now = new Date()) {
   return `<header id="banner" class="banner${reasons.length > 0 ? ' red' : ''}" data-read-at="${snapshot.readAt.getTime()}">
 <strong>${esc(settings.project)}</strong> ${esc(snapshot.ref)} <code>${esc(snapshot.commit ?? '-')}</code> <span>${t('bannerRead', { time })}</span>
 ${reasons.map((r) => `<span class="reason">${esc(r)}</span>`).join('')}
-<nav><a href="/">${t('navHome')}</a> <a href="/ideas">${t('navIdeas')}</a> <a href="/graph">${t('navGraph')}</a></nav></header>`;
+<nav><a href="/">${t('navHome')}</a> <a href="/follow-up">${t('navFollowUp')}</a> <a href="/ideas">${t('navIdeas')}</a> <a href="/graph">${t('navGraph')}</a></nav></header>`;
 }
 
 function toolbar() {

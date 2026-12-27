@@ -2,7 +2,7 @@
 
 Project management for one person who works with AI agents, kept in plain markdown files in git.
 
-The work is split into **lots**, **fixes** and **ideas**. Agents do the work and write their questions in the files, each with three options and a recommendation. A small **web page** gathers everything that waits for you: you answer there, press "Copy", paste the block to your agent, and it takes care of the rest.
+The work is split into **lots**, **fixes** and **ideas**; **projects**, **actions** and **risks** follow the rest, also what people do. Agents do the work and write their questions in the files, each with three options and a recommendation. A small **web page** gathers everything that waits for you: you answer there, press "Copy", paste the block to your agent, and it takes care of the rest.
 
 No database, no account, no dependency: Node 22 or later, and git. Made for [Claude Code](https://claude.com/claude-code); any agent with a command line can be added.
 
@@ -11,7 +11,7 @@ No database, no account, no dependency: Node 22 or later, and git. Made for [Cla
 | Part | What it does |
 |---|---|
 | `tools/pm.mjs` | checks the files, reserves the numbers, builds the start prompts, serves the page |
-| `tools/pm.mjs serve` | the page: questions, tests to do, merge requests, lots in progress, roadmap, graph, ideas |
+| `tools/pm.mjs serve` | the page: questions, tests to do, merge requests, lots in progress, roadmap, graph, ideas; and the follow-up of projects, late actions and risks |
 | `tools/agents.mjs` | a menu that starts several agents in tmux and cleans after them (Linux) |
 | `tools/dispatch.mjs` | **experimental**: machines that take their work from git by themselves |
 | `.claude/skills/`, `.claude/agents/` | the working rules, for the agents |
@@ -42,6 +42,16 @@ The project gets its own copy, so it does not depend on this repository afterwar
 3. `node tools/pm.mjs prompt <id>` (or the lot's page) gives the start prompt of a session. Paste it in a new one: it does the lot on its own branch.
 4. The session asks for your `go` before it merges, then writes a short report. You test and answer on the page.
 
+## Follow projects and people
+
+`PROJECTS.md`, `ACTIONS.md` and `RISKS.md` hold who does what for when. Give your meeting notes to an agent: it proposes actions and risks, you accept or dismiss them on the page. The page "Follow-up" filters by project and by person; the home page shows the projects to watch, the late actions and the high risks.
+```
+node tools/pm.mjs add project "Customer portal" --owner Alex --due 2026-03-01
+node tools/pm.mjs add action "Send the figures" "Book the room" --owner Sam --due 2026-01-20 --project P1
+node tools/pm.mjs list action --late
+```
+The kit does not connect to a mailbox or a chat: you give the text.
+
 ## Settings: `aiassistant.json`
 
 | Key | Meaning | Default |
@@ -63,17 +73,24 @@ An agent: `"claude": { "command": ["claude"], "prompt": "argument", "pmFolder": 
 
 **This repository is public: never put the lots of a project in it.** The lots, questions and journals live in the repository where you install the kit, and are as private as that repository.
 
-If your code is in a repository that other people can read, do not put sensitive information in its lots. Create a **separate management repository**, with only the kit and its files, and host it where only you have access. Git needs no server software for that, only SSH or a folder:
+If your code is in a repository that other people can read, do not put sensitive information in its lots. Create a **separate management repository**, with only the kit and its files, and host it where only you have access. Three ways, from the simplest; the tool only needs a git `origin`, so you can move later with `git remote set-url origin <new address>`.
 
+**1. One computer, no network.** A folder is enough:
 ```
-# on a machine that only you can open
 git init --bare --initial-branch=main ~/git/management.git
-
-# on your computer
-git clone ssh://<you>@<machine>/~/git/management.git
+git clone ~/git/management.git ~/management
 ```
-- One repository can follow many projects: one type of lot per project or per domain, and links to the code repositories.
-- Back it up on a second machine: `git clone --mirror` once, then `git remote update` every night. An encrypted disk protects the copies on a laptop.
+Back it up every day in one file, to a place that you are allowed to use and that other people cannot read (the file is not encrypted):
+```
+git -C ~/git/management.git bundle create <backup folder>/management.bundle --all
+```
+`git clone <backup folder>/management.bundle` restores it.
+
+**2. Several computers, over HTTPS.** When only web traffic is allowed: a small git server (Gitea, Forgejo) or a web server with `git http-backend` on a private machine, with TLS and a login. Then `git clone https://<machine>/management.git`.
+
+**3. Several computers, over SSH.** The folder of the first way, on a private machine: `git clone ssh://<you>@<machine>/~/git/management.git`.
+
+- One repository can follow many projects, with links to the code repositories. Use an encrypted disk.
 - Encrypting the files inside a shared repository is not a good replacement: names, dates and commit messages stay readable, a lost or leaked key cannot be undone in the history, and this tool could not read the files.
 - What an agent reads is sent to its model. Before you give it e-mails, messages or information on people, check that your organisation allows this tool for this data. Never put a password or a token in a lot.
 
@@ -82,7 +99,6 @@ git clone ssh://<you>@<machine>/~/git/management.git
 - `pm push` pushes the files of `docs` straight to the main branch. If the branch is protected, allow it for these files or use a separate management repository.
 - The page is read-only, has no password and listens on 127.0.0.1 only. See the skill `pm-page` to read it from a phone.
 - `pm`, the page and the installer work on Linux, macOS and Windows. `agents` needs tmux; `dispatch` uses systemd or the Windows task scheduler.
-- Lots and fixes are the only kinds of items today.
 
 ## Work on the kit
 

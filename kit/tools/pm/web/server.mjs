@@ -6,6 +6,7 @@ import { MAIN_REF, settings } from '../config.mjs';
 import { PmError } from '../pmerror.mjs';
 import { gitSource } from '../source.mjs';
 import { vocab } from '../vocab.mjs';
+import { renderFollowUp } from './followup.mjs';
 import { renderGraph } from './graph.mjs';
 import { renderHome } from './home.mjs';
 import { renderIdeas } from './ideaspage.mjs';
@@ -66,6 +67,10 @@ function route(req, res, ctx) {
   if (serveStatic(res, pathname)) return;
   if (pathname === '/') return html(res, renderHome(snapshot, { type: url.searchParams.get('type'), ...opts }));
   if (pathname === '/ideas') return html(res, renderIdeas(snapshot, opts));
+  if (pathname === '/follow-up') {
+    const { searchParams: q } = url;
+    return html(res, renderFollowUp(snapshot, { project: q.get('project'), owner: q.get('owner'), all: q.get('all') === '1', ...opts }));
+  }
   if (pathname === '/graph') return html(res, renderGraph(snapshot, { showDone: url.searchParams.get('done') === '1', ...opts }));
   if (pathname.startsWith('/lot/')) {
     const id = decode(pathname.slice(5));

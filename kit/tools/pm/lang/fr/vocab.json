@@ -145,7 +145,11 @@
       "test": "test",
       "idea": "idée",
       "newIdea": "nouvelle-idée",
-      "remark": "remarque"
+      "remark": "remarque",
+      "project": "projet",
+      "action": "action",
+      "risk": "risque",
+      "newAction": "nouvelle-action"
     },
     "ideaActions": [
       "retenir",
@@ -318,7 +322,11 @@
       "test": "test du PO",
       "idea": "idée",
       "newIdea": "nouvelle idée",
-      "remark": "remarque"
+      "remark": "remarque",
+      "project": "projet",
+      "action": "action",
+      "risk": "risque",
+      "newAction": "nouvelle action"
     },
     "copyExcluded": "{n} brouillon(s) non copié(s)",
     "updateAvailable": "Mise à jour disponible.",
@@ -353,7 +361,29 @@
       "no": "non",
       "?": "?",
       "-": "-"
-    }
+    },
+    "navFollowUp": "Suivi",
+    "followUpTitle": "Suivi",
+    "followUpCount": "{projects} projet(s) · {actions} action(s) ouverte(s) · {risks} risque(s) ouvert(s)",
+    "projects": "Projets",
+    "actions": "Actions",
+    "risks": "Risques",
+    "lots": "Lots",
+    "newAction": "Nouvelle action",
+    "late": "en retard",
+    "lateCount": "{n} en retard",
+    "actionCount": "{n} ouverte(s)",
+    "highRisks": "Risques élevés",
+    "projectsToWatch": "Projets à surveiller",
+    "lateActions": "Actions en retard",
+    "proposedItems": "Actions et risques proposés",
+    "showClosed": "Montrer les éléments fermés",
+    "hideClosed": "Cacher les éléments fermés",
+    "colOwner": "Responsable",
+    "colDue": "Échéance",
+    "colProject": "Projet",
+    "colHealth": "Santé",
+    "colLevel": "Niveau"
   },
   "agents": {
     "look": "à regarder",
@@ -370,5 +400,72 @@
     "alreadyDone": "déjà fait",
     "stopped": "la session s'est arrêtée deux fois sans donner de résultat ; son journal est sur la machine",
     "secret": "note retirée (elle ressemblait à un secret)"
+  },
+  "registers": {
+    "infoKeys": {
+      "Date": "date",
+      "Statut": "status",
+      "Santé": "health",
+      "Niveau": "level",
+      "Responsable": "owner",
+      "Échéance": "due",
+      "Projet": "project"
+    },
+    "statuses": {
+      "project": {
+        "active": "actif",
+        "onHold": "suspendu",
+        "finished": "terminé"
+      },
+      "action": {
+        "proposed": "proposée",
+        "toDo": "à faire",
+        "inProgress": "en cours",
+        "waiting": "en attente",
+        "done": "faite",
+        "cancelled": "annulée"
+      },
+      "risk": {
+        "proposed": "proposé",
+        "open": "ouvert",
+        "accepted": "accepté",
+        "closed": "fermé"
+      }
+    },
+    "healths": {
+      "green": "vert",
+      "amber": "orange",
+      "red": "rouge"
+    },
+    "levels": {
+      "high": "élevé",
+      "medium": "moyen",
+      "low": "faible"
+    },
+    "fileTitles": {
+      "project": "Projets",
+      "action": "Actions",
+      "risk": "Risques"
+    },
+    "choices": {
+      "proposed": [
+        "valider",
+        "écarter"
+      ],
+      "project": [
+        "vert",
+        "orange",
+        "rouge"
+      ],
+      "action": [
+        "faite",
+        "reporter",
+        "annuler"
+      ],
+      "risk": [
+        "fermer",
+        "accepter le risque"
+      ]
+    }
   }
 }

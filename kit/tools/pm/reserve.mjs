@@ -17,8 +17,8 @@ function writeAll(root, files) {
 }
 
 function discard(root, files) {
-  git(root, ['reset', '--hard', '--quiet']);
   for (const path of Object.keys(files)) rmSync(join(root, path), { force: true });
+  git(root, ['reset', '--hard', '--quiet']);
 }
 
 /** Refuses a change that would not pass `pm check` on the files it touches. */

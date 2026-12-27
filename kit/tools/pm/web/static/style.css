@@ -38,3 +38,6 @@ button.choice.selected { background:var(--accent); color:#fff; }
 .slot-up, .main.up strong { color:var(--ok); } .slot-off { color:var(--red); }
 .slots { list-style:none; padding-left:0; } .slots li { margin:.5rem 0; padding:.4rem .8rem; background:#fff; border-left:4px solid var(--line); overflow-wrap:anywhere; }
 .by-hand { border-left:4px solid var(--red); background:#fff; padding:.3rem .8rem; }
+.late { color:var(--red); font-weight:600; } summary { cursor:pointer; }
+.health-green, .level-low { background:#d4efd9; } .health-amber, .level-medium { background:#fff3c4; } .health-red, .level-high { background:#f6c9c3; }
+td .answer textarea { min-width:16rem; }

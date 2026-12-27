@@ -3,7 +3,7 @@ import { createBlockFormat, fingerprint } from '/static/answers-format.mjs';
 
 const PREFIX = 'pm-draft|';
 const STALE_MS = 10 * 60 * 1000;
-const NO_FINGERPRINT = ['newIdea', 'remark'];
+const NO_FINGERPRINT = ['newIdea', 'newAction', 'remark'];
 const json = async (url) => (await fetch(url, { cache: 'no-store' })).json();
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];

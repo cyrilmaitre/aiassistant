@@ -1,6 +1,7 @@
 // `pm answers check`: verifies a block of PO answers against the files of a ref.
 import { fingerprint, createBlockFormat } from './answers-format.mjs';
 import { loadRepo } from './load.mjs';
+import { allItems, isClosed } from './registers.mjs';
 import { Problems } from './problems.mjs';
 import { gitSource } from './source.mjs';
 import { isMergeQuestion, isOpen } from './rules/questions.mjs';
@@ -20,7 +21,8 @@ export function sourceTexts(repo) {
     if (section) tests.set(lot.header.id, { lot, text: section.text });
   }
   for (const file of repo.ideaFiles) for (const idea of file.ideas) ideas.set(String(idea.number), { idea, file });
-  return { questions, tests, ideas };
+  const items = new Map(allItems(repo.registers).map((i) => [i.id, i]));
+  return { questions, tests, ideas, items };
 }
 
 function fail(problems, entry, message) {
@@ -56,7 +58,16 @@ function checkIdea(entry, texts, problems) {
   return undefined;
 }
 
-const CHECKERS = { question: checkQuestion, merge: checkQuestion, test: checkTest, idea: checkIdea };
+function checkItem(entry, texts, problems) {
+  const item = texts.items.get(entry.target ?? '');
+  if (!item || item.kind !== entry.kind) return fail(problems, entry, `unknown ${entry.kind}: ${entry.target}`);
+  if (entry.fingerprint !== fingerprint(item.sourceText)) fail(problems, entry, `obsolete fingerprint for ${entry.target}: it changed since the copy`);
+  if (entry.text.trim() === '') fail(problems, entry, `the answer on ${entry.target} is empty`);
+  if (isClosed(item)) problems.warn('block', entry.line, `${entry.target} is already closed`);
+  return undefined;
+}
+
+const CHECKERS = { question: checkQuestion, merge: checkQuestion, test: checkTest, idea: checkIdea, project: checkItem, action: checkItem, risk: checkItem };
 
 function lotIds(repo) {
   return new Set(repo.lots.map((l) => l.header.id));
@@ -72,9 +83,9 @@ export function checkAnswers(blockText, { root, ref = MAIN_REF, repo = null }) {
   const texts = sourceTexts(data);
   const ids = lotIds(data);
   for (const entry of parsed.entries) {
-    if (['question', 'merge', 'test', 'idea'].includes(entry.kind) && !entry.fingerprint) fail(problems, entry, 'a fingerprint is required');
+    if (CHECKERS[entry.kind] && !entry.fingerprint) fail(problems, entry, 'a fingerprint is required');
     else if (entry.kind === 'remark' && !ids.has(entry.target ?? '')) fail(problems, entry, `unknown lot: ${entry.target}`);
-    else if (entry.kind !== 'remark' && entry.kind !== 'newIdea') CHECKERS[entry.kind](entry, texts, problems);
+    else if (CHECKERS[entry.kind]) CHECKERS[entry.kind](entry, texts, problems);
   }
   return { problems, entries: parsed.entries };
 }

@@ -3,6 +3,7 @@ import { isAncestor, mergeBase, refExists } from '../git.mjs';
 import { gitSource } from '../source.mjs';
 import { loadRepo } from '../load.mjs';
 import { MAIN_REF } from '../config.mjs';
+import { allItems } from '../registers.mjs';
 import { isOpen } from './questions.mjs';
 
 export { MAIN_REF };
@@ -100,4 +101,6 @@ export function checkNeverReused(root, repo, problems, checkedRef = 'HEAD') {
     else problems.error(mainLot.path, 1, `lot file exists on ${MAIN_REF} and must not be deleted`);
   }
   compareIdeas(main.ideaFiles, repo.ideaFiles, problems);
+  const items = new Set(allItems(repo.registers).map((i) => i.id));
+  for (const i of allItems(main.registers)) if (!items.has(i.id)) problems.error(i.path, 1, `${i.id} exists on ${MAIN_REF} and must not be deleted (close it instead)`);
 }

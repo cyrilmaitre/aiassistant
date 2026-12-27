@@ -70,7 +70,7 @@ export function createBlockFormat(words) {
   const header = new RegExp(`^=== ${words.title} — (\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}) — (\\S+) (\\S+) ===$`);
   const footer = `=== ${words.end} ===`;
   const labelToKind = Object.fromEntries(Object.entries(words.kinds).map(([k, label]) => [label, k]));
-  const noFingerprint = ['newIdea', 'remark'];
+  const noFingerprint = ['newIdea', 'newAction', 'remark'];
 
   function formatBlock({ date, ref, commit, entries }) {
     const out = [`=== ${words.title} — ${date} — ${ref} ${commit} ===`];

@@ -145,7 +145,11 @@
       "test": "test",
       "idea": "idea",
       "newIdea": "new-idea",
-      "remark": "remark"
+      "remark": "remark",
+      "project": "project",
+      "action": "action",
+      "risk": "risk",
+      "newAction": "new-action"
     },
     "ideaActions": [
       "keep",
@@ -319,7 +323,11 @@
       "test": "PO test",
       "idea": "idea",
       "newIdea": "new idea",
-      "remark": "remark"
+      "remark": "remark",
+      "project": "project",
+      "action": "action",
+      "risk": "risk",
+      "newAction": "new action"
     },
     "copyExcluded": "{n} draft(s) not copied",
     "updateAvailable": "Update available.",
@@ -353,7 +361,29 @@
       "no": "no",
       "?": "?",
       "-": "-"
-    }
+    },
+    "navFollowUp": "Follow-up",
+    "followUpTitle": "Follow-up",
+    "followUpCount": "{projects} project(s) · {actions} open action(s) · {risks} open risk(s)",
+    "projects": "Projects",
+    "actions": "Actions",
+    "risks": "Risks",
+    "lots": "Lots",
+    "newAction": "New action",
+    "late": "late",
+    "lateCount": "{n} late",
+    "actionCount": "{n} open",
+    "highRisks": "High risks",
+    "projectsToWatch": "Projects to watch",
+    "lateActions": "Late actions",
+    "proposedItems": "Proposed actions and risks",
+    "showClosed": "Show the closed ones",
+    "hideClosed": "Hide the closed ones",
+    "colOwner": "Owner",
+    "colDue": "Due",
+    "colProject": "Project",
+    "colHealth": "Health",
+    "colLevel": "Level"
   },
   "agents": {
     "look": "to look at",
@@ -370,5 +400,72 @@
     "alreadyDone": "already done",
     "stopped": "the session stopped twice without a result; its log is on the machine",
     "secret": "note removed (it looked like a secret)"
+  },
+  "registers": {
+    "infoKeys": {
+      "Date": "date",
+      "Status": "status",
+      "Health": "health",
+      "Level": "level",
+      "Owner": "owner",
+      "Due": "due",
+      "Project": "project"
+    },
+    "statuses": {
+      "project": {
+        "active": "active",
+        "onHold": "on hold",
+        "finished": "finished"
+      },
+      "action": {
+        "proposed": "proposed",
+        "toDo": "to do",
+        "inProgress": "in progress",
+        "waiting": "waiting",
+        "done": "done",
+        "cancelled": "cancelled"
+      },
+      "risk": {
+        "proposed": "proposed",
+        "open": "open",
+        "accepted": "accepted",
+        "closed": "closed"
+      }
+    },
+    "healths": {
+      "green": "green",
+      "amber": "amber",
+      "red": "red"
+    },
+    "levels": {
+      "high": "high",
+      "medium": "medium",
+      "low": "low"
+    },
+    "fileTitles": {
+      "project": "Projects",
+      "action": "Actions",
+      "risk": "Risks"
+    },
+    "choices": {
+      "proposed": [
+        "accept",
+        "dismiss"
+      ],
+      "project": [
+        "green",
+        "amber",
+        "red"
+      ],
+      "action": [
+        "done",
+        "postpone",
+        "cancel"
+      ],
+      "risk": [
+        "close",
+        "accept the risk"
+      ]
+    }
   }
 }

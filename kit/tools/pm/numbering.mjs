@@ -1,6 +1,7 @@
 // Next free numbers, looking at HEAD and every local and remote branch (numbers are never reused).
 import { basename } from 'node:path';
 import { DOCS } from './config.mjs';
+import { isRegisterFile, KINDS } from './registers.mjs';
 import { allBranchRefs, listTreeFiles, showFile } from './git.mjs';
 
 export const LOTS_DIR = `${DOCS}/lots`;
@@ -34,13 +35,18 @@ export function highestIndex(root, type) {
 const IDEA_NUMBER = /^(?:### (\d+) — |\|\s*(\d+)\s*\|)/gm;
 
 /** Highest idea number in every idea file (new headings and old tables), on every ref. */
-export function highestIdeaNumber(root) {
+export const highestIdeaNumber = (root) => highestNumber(root, (p) => /^IDEAS.*\.md$/.test(basename(p)), IDEA_NUMBER);
+
+/** Highest number of a kind of register entry, on every ref. */
+export const highestItemNumber = (root, kind) => highestNumber(root, (p) => isRegisterFile(kind, p), new RegExp(`^### ${KINDS[kind].letter}(\\d+) — `, 'gm'));
+
+function highestNumber(root, isFile, pattern) {
   let highest = 0;
   for (const ref of searchedRefs(root)) {
-    const files = listTreeFiles(root, ref, DOCS).filter((p) => /^IDEAS.*\.md$/.test(basename(p)));
+    const files = listTreeFiles(root, ref, DOCS).filter(isFile);
     for (const path of files) {
       const text = showFile(root, ref, path) ?? '';
-      for (const m of text.matchAll(IDEA_NUMBER)) highest = Math.max(highest, Number(m[1] ?? m[2]));
+      for (const m of text.matchAll(pattern)) highest = Math.max(highest, Number(m[1] ?? m[2]));
     }
   }
   return highest;

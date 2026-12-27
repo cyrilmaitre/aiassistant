@@ -4,6 +4,7 @@ import { vocab } from '../vocab.mjs';
 import { isMergeQuestion, isOpen } from '../rules/questions.mjs';
 import { fingerprint } from '../answers-format.mjs';
 import { isFrameLine, LATEST_REPORTS } from '../reports.mjs';
+import { followUpBlock, proposedItems } from './followup.mjs';
 import { allIdeas } from './ideaspage.mjs';
 import { machinesBlock } from './machines.mjs';
 import { answerBox, esc, inlineMd, lotLink, md, page, progressBar, statusBadge, t } from './layout.mjs';
@@ -71,7 +72,7 @@ ${md(snapshot, idea.text)}${answerBox({ kind: 'idea', target: String(idea.number
 <h3>${t('openQuestions')}</h3>${list(open('question'))}
 <h3>${t('mergeRequests')}</h3>${list(open('merge'))}
 <h3>${t('poTests')}</h3>${tests.length === 0 ? `<p class="none">${t('none')}</p>` : `<ul>${tests.join('')}</ul>`}
-<h3>${t('proposedIdeas')}</h3>${ideas.length === 0 ? `<p class="none">${t('none')}</p>` : `<ul>${ideas.join('')}</ul>`}
+${type ? '' : proposedItems(snapshot)}<h3>${t('proposedIdeas')}</h3>${ideas.length === 0 ? `<p class="none">${t('none')}</p>` : `<ul>${ideas.join('')}</ul>`}
 <p><a href="/ideas">${t('allIdeasLink', { n: allIdeas(snapshot).length })}</a></p>
 <h3>${t('newIdea')}</h3>${answerBox({ kind: 'newIdea', target: '', fp: null })}</section>`;
 }
@@ -151,6 +152,6 @@ function oldFormatBlock(snapshot) {
 
 export function renderHome(snapshot, { type = null, options = {}, now = new Date() } = {}) {
   if (snapshot.missing) return page({ title: t('title'), body: `<p class="error">${t('bannerMissingRef')}</p>`, snapshot, options, now });
-  const body = `<h1>${t('title')}</h1>${filterBar(type)}${problemsBlock(snapshot)}${machinesBlock(snapshot, now)}${section1(snapshot, type)}${reportsBlock(snapshot, type)}${sectionsLists(snapshot, type)}${fixesBlock(snapshot, type)}${doneBlock(snapshot, type)}${oldFormatBlock(snapshot)}`;
+  const body = `<h1>${t('title')}</h1>${filterBar(type)}${problemsBlock(snapshot)}${machinesBlock(snapshot, now)}${section1(snapshot, type)}${type ? '' : followUpBlock(snapshot, now)}${reportsBlock(snapshot, type)}${sectionsLists(snapshot, type)}${fixesBlock(snapshot, type)}${doneBlock(snapshot, type)}${oldFormatBlock(snapshot)}`;
   return page({ title: t('title'), body, snapshot, options, now });
 }
