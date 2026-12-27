@@ -3,6 +3,8 @@ import { fingerprint } from '../answers-format.mjs';
 import { localDate } from '../numbering.mjs';
 import { allItems, isClosed, isLate, isProposed, selectItems } from '../registers.mjs';
 import { vocab } from '../vocab.mjs';
+import { personOf } from '../cards.mjs';
+import { cardLink, projectCards } from './directory.mjs';
 import { answerBox, esc, inlineMd, lotLink, md, page, statusBadge, t } from './layout.mjs';
 
 const words = vocab.registers;
@@ -51,8 +53,9 @@ export function renderFollowUp(snapshot, { project = null, owner = null, all = f
   const today = localDate(now);
   const { project: projects, action, risk } = registersOf(snapshot);
   const pick = (items) => selectItems(items, { project, owner, all, today });
+  const person = personOf(snapshot.repo?.cards ?? [], owner);
   const params = { ...(project && { project }), ...(owner && { owner }) };
-  const filters = [project && projectLink(snapshot, project), owner && esc(owner)].filter(Boolean);
+  const filters = [project && projectLink(snapshot, project), owner && (person ? cardLink(person) : esc(owner))].filter(Boolean);
   const lots = (snapshot.repo?.lots ?? []).filter((l) => project && l.header.project === project && (all || !['done', 'cancelled'].includes(l.header.status)));
   const [title, status, who, due, projectWord] = ['colTitle', 'colState', 'colOwner', 'colDue', 'colProject'].map((k) => t(k));
   const body = `<h1>${t('followUpTitle')}</h1>
@@ -61,7 +64,7 @@ export function renderFollowUp(snapshot, { project = null, owner = null, all = f
 <section id="actions"><h2>${t('actions')}</h2>${table([title, status, who, due, projectWord], pick(action).map(actionRow(snapshot, today)))}
 <h3>${t('newAction')}</h3>${answerBox({ kind: 'newAction', target: '', fp: null })}</section>
 <section id="risks"><h2>${t('risks')}</h2>${table([title, t('colLevel'), status, who, due, projectWord], pick(risk).sort(byLevel).map(riskRow(snapshot, today)))}</section>
-${project ? `<section id="lots"><h2>${t('lots')}</h2>${lots.length === 0 ? none() : `<ul>${lots.map((l) => `<li>${lotLink(l)} ${inlineMd(l.header.title)} ${statusBadge(l)}</li>`).join('')}</ul>`}</section>` : ''}`;
+${project ? `<section id="lots"><h2>${t('lots')}</h2>${lots.length === 0 ? none() : `<ul>${lots.map((l) => `<li>${lotLink(l)} ${inlineMd(l.header.title)} ${statusBadge(l)}</li>`).join('')}</ul>`}</section>${projectCards(snapshot, project)}` : ''}`;
   return page({ title: t('followUpTitle'), body, snapshot, options, now });
 }
 

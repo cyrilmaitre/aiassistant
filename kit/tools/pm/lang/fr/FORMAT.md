@@ -97,7 +97,7 @@ Note : liens, origine…
 Statuts : `à étudier`, `proposée` (le PO doit trancher : affichée sur l'accueil), `retenue → <lot>`, `écartée` (raison dans `Note`), `réalisée`. Une idée n'est jamais supprimée, son numéro jamais réutilisé (`pm new-idea`).
 
 ## 5. Qui écrit
-`<docs>/lots/`, `<docs>/fixes/`, `<docs>/<reports>/`, `<docs>/machines/`, `<docs>/ongoing/`, `<docs>/LOTS*.md`, `<docs>/IDEAS*.md`, `<docs>/PROJECTS*.md`, `<docs>/ACTIONS*.md` et `<docs>/RISKS*.md` ne changent que sur `<main>`, depuis un dossier PM (un dossier git détaché sur `origin/<main>`), avec `pm sync` puis `pm push`. Une branche de travail n'y touche jamais (`pm check --branch`). `<docs>/LOTS.md` est généré par `pm index --write`.
+`<docs>/lots/`, `<docs>/fixes/`, `<docs>/<reports>/`, `<docs>/machines/`, `<docs>/ongoing/`, `<docs>/cards/`, `<docs>/LOTS*.md`, `<docs>/IDEAS*.md`, `<docs>/PROJECTS*.md`, `<docs>/ACTIONS*.md` et `<docs>/RISKS*.md` ne changent que sur `<main>`, depuis un dossier PM (un dossier git détaché sur `origin/<main>`), avec `pm sync` puis `pm push`. Une branche de travail n'y touche jamais (`pm check --branch`). `<docs>/LOTS.md` est généré par `pm index --write`.
 
 ## 6. Commits
 Chaque commit de travail se termine par une ligne par tâche : `Lot-Task: app-05/T3`.
@@ -156,3 +156,33 @@ Conséquence, et ce qui est fait.
 - `Date` est le jour de la création. Un élément proposé peut ne pas avoir de responsable : il s'affiche sur l'accueil, où le PO le valide ou l'écarte.
 - Les numéros viennent de `pm add`, jamais réutilisés. Un élément n'est jamais supprimé, seulement fermé ; les anciens peuvent aller dans une archive (`ACTIONS-2026.md`).
 - En retard : `Échéance` est passée et l'élément n'est pas fermé.
+
+## 10. Annuaire : personnes, équipes et applications
+Un fichier par fiche, dans `<docs>/cards/people/`, `<docs>/cards/teams/` et `<docs>/cards/apps/` : un en-tête, puis du texte libre.
+```
+---
+name: alex-martin
+title: Alex Martin
+role: Responsable d'équipe
+site: Lyon
+aliases: [Alex]
+reports_to: sam-durand
+teams: [payments]
+apps: [invoice-api]
+projects: [P3]
+checked: 2026-01-14
+---
+Texte libre.
+```
+| Fiche | Clés (toutes facultatives sauf `name`, `title`, `checked`) |
+|---|---|
+| Personne | `role`, `site`, `email`, `aliases`, `reports_to` (une personne), `teams`, `apps` (celles qu'elle connaît), `projects` |
+| Équipe | `summary`, `lead` (une personne), `parent` (une équipe), `apps`, `projects` |
+| Application | `summary`, `team`, `contacts` (personnes), `depends_on` (applications), `projects`, `repos`, `links`, `access` (ce qu'il faut et comment le demander) |
+
+- `name` est le nom du fichier, en minuscules avec des tirets ; les autres fiches l'utilisent. Un lien vers une fiche ou un projet qui n'existe pas est refusé.
+- Un lien s'écrit d'un seul côté : les membres d'une équipe sont les personnes qui la citent.
+- Le responsable d'une action est relié à la personne qui a ce titre, ce nom ou cet autre nom.
+- Pour une application, le texte a en général ces titres : `## Architecture`, `## Points d'attention`, `## Comment faire`.
+- `checked` : le jour où la fiche a été confirmée. Après 180 jours, la page demande de la revoir.
+- Ni mot de passe, ni jeton, ni clé. Une fiche peut être supprimée, quand plus rien ne la cite.

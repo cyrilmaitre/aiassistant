@@ -41,3 +41,4 @@ button.choice.selected { background:var(--accent); color:#fff; }
 .late { color:var(--red); font-weight:600; } summary { cursor:pointer; }
 .health-green, .level-low { background:#d4efd9; } .health-amber, .level-medium { background:#fff3c4; } .health-red, .level-high { background:#f6c9c3; }
 td .answer textarea { min-width:16rem; }
+.search input { font:inherit; min-width:18rem; } table.card { width:auto; } table.card th { white-space:nowrap; }

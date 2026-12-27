@@ -11,7 +11,7 @@ No database, no account, no dependency: Node 22 or later, and git. Made for [Cla
 | Part | What it does |
 |---|---|
 | `tools/pm.mjs` | checks the files, reserves the numbers, builds the start prompts, serves the page |
-| `tools/pm.mjs serve` | the page: questions, tests to do, merge requests, lots in progress, roadmap, graph, ideas; and the follow-up of projects, late actions and risks |
+| `tools/pm.mjs serve` | the page: questions, tests to do, merge requests, lots in progress, roadmap, graph, ideas; and the follow-up of projects, late actions and risks; and the directory of people, teams and applications |
 | `tools/agents.mjs` | a menu that starts several agents in tmux and cleans after them (Linux) |
 | `tools/dispatch.mjs` | **experimental**: machines that take their work from git by themselves |
 | `.claude/skills/`, `.claude/agents/` | the working rules, for the agents |
@@ -51,6 +51,15 @@ node tools/pm.mjs add action "Send the figures" "Book the room" --owner Sam --du
 node tools/pm.mjs list action --late
 ```
 The kit does not connect to a mailbox or a chat: you give the text.
+
+## Know who and what: the directory
+
+One card per person, team and application, in `<docs>/cards/`: who leads what, who knows which application, its architecture, points of attention, code repositories and the access it needs. The cards name each other, and the page "Directory" shows the links from both sides, with a search and the cards to check again.
+```
+node tools/pm.mjs list app invoice
+node tools/pm.mjs card invoice-api
+```
+Tell an agent what you know, it writes the cards. Keep to facts about the work: information on people falls under privacy laws such as the GDPR. The format is in `FORMAT.md`, section 10.
 
 ## Settings: `aiassistant.json`
 

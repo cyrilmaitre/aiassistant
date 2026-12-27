@@ -28,11 +28,15 @@ export const statusLabel = (status) => vocab.ui.statusLabels[status] ?? status;
 
 export const lotUrl = (id) => `/lot/${encodeURIComponent(id)}`;
 
-/** Renders markdown, rewriting links to lot files into links to the lot page. */
+const CARD_OF = { people: 'person', teams: 'team', apps: 'app' };
+
+/** Renders markdown, rewriting links to lot files and cards into links to their pages. */
 export function md(snapshot, text) {
   const byFile = new Map((snapshot.repo?.lots ?? []).map((l) => [`${l.fileName}.md`, l.header.id]));
   const resolveLink = (url) => {
     const [path, hash] = url.split('#');
+    const card = /(?:^|\/)(people|teams|apps)\/([\w-]+)\.md$/.exec(path);
+    if (card) return `/directory/${CARD_OF[card[1]]}/${card[2]}`;
     const id = byFile.get(path.split('/').pop());
     return id ? `${lotUrl(id)}${hash ? `#${hash}` : ''}` : url;
   };
@@ -55,7 +59,7 @@ export function banner(snapshot, now = new Date()) {
   return `<header id="banner" class="banner${reasons.length > 0 ? ' red' : ''}" data-read-at="${snapshot.readAt.getTime()}">
 <strong>${esc(settings.project)}</strong> ${esc(snapshot.ref)} <code>${esc(snapshot.commit ?? '-')}</code> <span>${t('bannerRead', { time })}</span>
 ${reasons.map((r) => `<span class="reason">${esc(r)}</span>`).join('')}
-<nav><a href="/">${t('navHome')}</a> <a href="/follow-up">${t('navFollowUp')}</a> <a href="/ideas">${t('navIdeas')}</a> <a href="/graph">${t('navGraph')}</a></nav></header>`;
+<nav><a href="/">${t('navHome')}</a> <a href="/follow-up">${t('navFollowUp')}</a> <a href="/directory">${t('navDirectory')}</a> <a href="/ideas">${t('navIdeas')}</a> <a href="/graph">${t('navGraph')}</a></nav></header>`;
 }
 
 function toolbar() {

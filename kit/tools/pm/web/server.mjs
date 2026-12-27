@@ -6,6 +6,7 @@ import { MAIN_REF, settings } from '../config.mjs';
 import { PmError } from '../pmerror.mjs';
 import { gitSource } from '../source.mjs';
 import { vocab } from '../vocab.mjs';
+import { renderCard, renderDirectory } from './directory.mjs';
 import { renderFollowUp } from './followup.mjs';
 import { renderGraph } from './graph.mjs';
 import { renderHome } from './home.mjs';
@@ -70,6 +71,11 @@ function route(req, res, ctx) {
   if (pathname === '/follow-up') {
     const { searchParams: q } = url;
     return html(res, renderFollowUp(snapshot, { project: q.get('project'), owner: q.get('owner'), all: q.get('all') === '1', ...opts }));
+  }
+  if (pathname === '/directory') return html(res, renderDirectory(snapshot, { query: url.searchParams.get('q') ?? '', stale: url.searchParams.get('stale') === '1', ...opts }));
+  if (pathname.startsWith('/directory/')) {
+    const [kind, name] = pathname.slice('/directory/'.length).split('/').map(decode);
+    return kind === null || name === null ? send(res, 400, 'text/plain; charset=utf-8', 'bad request') : html(res, renderCard(snapshot, kind, name, opts));
   }
   if (pathname === '/graph') return html(res, renderGraph(snapshot, { showDone: url.searchParams.get('done') === '1', ...opts }));
   if (pathname.startsWith('/lot/')) {

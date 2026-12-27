@@ -383,7 +383,14 @@
     "colDue": "Due",
     "colProject": "Project",
     "colHealth": "Health",
-    "colLevel": "Level"
+    "colLevel": "Level",
+    "navDirectory": "Directory",
+    "directoryTitle": "Directory",
+    "search": "Search",
+    "colName": "Name",
+    "colChecked": "Checked on",
+    "toRecheck": "to check again",
+    "staleCount": "{n} card(s) to check again (checked more than {days} days ago)"
   },
   "agents": {
     "look": "to look at",
@@ -466,6 +473,43 @@
         "close",
         "accept the risk"
       ]
+    }
+  },
+  "cards": {
+    "titles": {
+      "person": "People",
+      "team": "Teams",
+      "app": "Applications"
+    },
+    "fields": {
+      "role": "Role",
+      "site": "Site",
+      "email": "E-mail",
+      "aliases": "Other names",
+      "reports_to": "Reports to",
+      "teams": "Teams",
+      "apps": "Applications",
+      "projects": "Projects",
+      "summary": "Summary",
+      "lead": "Lead",
+      "parent": "Parent team",
+      "repos": "Code repositories",
+      "links": "Links",
+      "access": "Access needed",
+      "team": "Team",
+      "contacts": "Contacts",
+      "depends_on": "Depends on"
+    },
+    "back": {
+      "person.reports_to": "Manages",
+      "person.teams": "Members",
+      "person.apps": "Known by",
+      "team.lead": "Leads",
+      "team.parent": "Sub-teams",
+      "team.apps": "Teams that work on it",
+      "app.team": "Applications of the team",
+      "app.contacts": "Contact for",
+      "app.depends_on": "Used by"
     }
   }
 }

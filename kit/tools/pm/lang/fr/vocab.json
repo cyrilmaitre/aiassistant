@@ -383,7 +383,14 @@
     "colDue": "Échéance",
     "colProject": "Projet",
     "colHealth": "Santé",
-    "colLevel": "Niveau"
+    "colLevel": "Niveau",
+    "navDirectory": "Annuaire",
+    "directoryTitle": "Annuaire",
+    "search": "Chercher",
+    "colName": "Nom",
+    "colChecked": "Vérifié le",
+    "toRecheck": "à revoir",
+    "staleCount": "{n} fiche(s) à revoir (vérifiées il y a plus de {days} jours)"
   },
   "agents": {
     "look": "à regarder",
@@ -466,6 +473,43 @@
         "fermer",
         "accepter le risque"
       ]
+    }
+  },
+  "cards": {
+    "titles": {
+      "person": "Personnes",
+      "team": "Équipes",
+      "app": "Applications"
+    },
+    "fields": {
+      "role": "Rôle",
+      "site": "Site",
+      "email": "E-mail",
+      "aliases": "Autres noms",
+      "reports_to": "Responsable",
+      "teams": "Équipes",
+      "apps": "Applications",
+      "projects": "Projets",
+      "summary": "Résumé",
+      "lead": "Responsable",
+      "parent": "Équipe parente",
+      "repos": "Dépôts de code",
+      "links": "Liens",
+      "access": "Accès nécessaires",
+      "team": "Équipe",
+      "contacts": "Référents",
+      "depends_on": "Dépend de"
+    },
+    "back": {
+      "person.reports_to": "Encadre",
+      "person.teams": "Membres",
+      "person.apps": "Connue par",
+      "team.lead": "Responsable de l'équipe",
+      "team.parent": "Sous-équipes",
+      "team.apps": "Équipes qui y travaillent",
+      "app.team": "Applications de l'équipe",
+      "app.contacts": "Référent de",
+      "app.depends_on": "Utilisée par"
     }
   }
 }

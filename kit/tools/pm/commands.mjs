@@ -2,6 +2,8 @@
 import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { addCommand, listCommand } from './additem.mjs';
+import { cardCommand, listCards } from './cardcommands.mjs';
+import { CARD_KINDS } from './cards.mjs';
 import { checkAnswers } from './answers.mjs';
 import { runCheck } from './check.mjs';
 import { DOCS, MAIN, settings } from './config.mjs';
@@ -144,4 +146,4 @@ function config({ args, out }) {
   return 0;
 }
 
-export const COMMANDS = { setup, config, add: addCommand, list: listCommand,  serve, check, new: create, 'new-idea': createIdea, sync: syncCommand, push, merged, answers, index, prompt, machine: machineCommand };
+export const COMMANDS = { setup, config, add: addCommand, list: (ctx) => (Object.hasOwn(CARD_KINDS, ctx.args[0] ?? '') ? listCards(ctx) : listCommand(ctx)), card: cardCommand, serve, check, new: create, 'new-idea': createIdea, sync: syncCommand, push, merged, answers, index, prompt, machine: machineCommand };

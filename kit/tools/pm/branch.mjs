@@ -5,7 +5,7 @@ import { isRegisterPath } from './registers.mjs';
 import { MAIN_REF } from './rules/gitrules.mjs';
 
 /** The folders and files of the project management: written on the main branch only, by `pm push`. */
-const FOLDERS = ['lots', 'fixes', settings.reports, 'machines', 'ongoing'].map((name) => `${DOCS}/${name}/`);
+const FOLDERS = ['lots', 'fixes', settings.reports, 'machines', 'ongoing', 'cards'].map((name) => `${DOCS}/${name}/`);
 const FILES = ['LOTS', 'IDEAS'].map((name) => ({ start: `${DOCS}/${name}`, end: '.md' }));
 
 export function isWhitelisted(path) {
