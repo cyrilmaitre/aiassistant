@@ -1,6 +1,8 @@
 // The mail that asks the PO: a few numbered entries with lettered choices, each choice a link that opens a ready reply.
 import { escapeHtml, renderMarkdown } from '../pm/web/markdown.mjs';
+import { titleOf } from '../pm/cards.mjs';
 import { settings } from '../pm/config.mjs';
+import { isDue } from '../pm/processes.mjs';
 import { isClosed, isLate, isProposed } from '../pm/registers.mjs';
 import { byImportance, waitingEntries } from '../pm/waiting.mjs';
 import { fill, vocab } from '../pm/vocab.mjs';
@@ -17,15 +19,17 @@ export function pickEntries(repo, { max, project = null, only = null, today }) {
   return { entries, left: all.length - entries.length, unknown };
 }
 
-/** What to know, without an answer: late actions, high risks, answers ready to send. */
+/** What to know, without an answer: late actions, high risks, answers ready to send, processes to do. */
 export function newsOf(repo, today, project = null) {
   const { action = [], risk = [], request = [] } = repo.registers ?? {};
   const mine = (items) => items.filter((i) => !project || i.project === project);
-  return [
+  const processes = (repo.cards ?? []).filter((c) => isDue(c, today) && (!project || (c.data.projects ?? []).includes(project)))
+    .map((c) => `${words.news.process} : ${titleOf(c)}${c.data.next ? ` (${c.data.next})` : ''}`);
+  return [...[
     ...mine(action).filter((a) => isLate(a, today)).map((a) => ['late', a]),
     ...mine(risk).filter((r) => r.level === 'high' && !isClosed(r) && !isProposed(r)).map((r) => ['risk', r]),
     ...mine(request).filter((r) => r.status === 'draftReady').map((r) => ['draft', r]),
-  ].map(([kind, i]) => `${words.news[kind]} : ${i.id} ${i.title}${i.owner ? ` (${i.owner}${i.due ? `, ${i.due}` : ''})` : ''}`);
+  ].map(([kind, i]) => `${words.news[kind]} : ${i.id} ${i.title}${i.owner ? ` (${i.owner}${i.due ? `, ${i.due}` : ''})` : ''}`), ...processes];
 }
 
 const esc = escapeHtml;

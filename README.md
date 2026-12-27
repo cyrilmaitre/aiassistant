@@ -11,7 +11,7 @@ No database, no account, no dependency: Node 22 or later, and git. Made for [Cla
 | Part | What it does |
 |---|---|
 | `tools/pm.mjs` | checks the files, reserves the numbers, builds the start prompts, serves the page |
-| `tools/pm.mjs serve` | the page: questions, tests to do, merge requests, lots in progress, roadmap, graph, ideas; and the follow-up of projects, late actions and risks; and the directory of people, teams and applications |
+| `tools/pm.mjs serve` | the page: questions, tests to do, merge requests, lots in progress, roadmap, graph, ideas; and the follow-up of projects, late actions and risks; and the directory of people, teams, applications and processes |
 | `tools/mail.mjs` | orders, dictated answers and questions by mail, from a phone; drafts for the requests of other people |
 | `tools/agents.mjs` | a menu that starts several agents in tmux and cleans after them (Linux) |
 | `tools/dispatch.mjs` | **experimental**: machines that take their work from git by themselves |
@@ -61,6 +61,18 @@ node tools/pm.mjs list app invoice
 node tools/pm.mjs card invoice-api
 ```
 Tell an agent what you know, it writes the cards. Keep to facts about the work: information on people falls under privacy laws such as the GDPR. The format is in `FORMAT.md`, section 10.
+
+## Hand over what comes back: processes
+
+A form every month, a request to three teams, a report: do it once with an agent, and it writes the card of the process. Then:
+1. **Draft**: you read the steps.
+2. **Guided**: the agent does it again and asks you before each step that sends, approves, pays or deletes.
+3. **Alone**: when you say so. The steps marked `[stop]` are still asked every time, and a change of the steps brings the process back to guided.
+```
+node tools/pm.mjs list process --late
+node tools/pm.mjs process monthly-access-review
+```
+Each run is written in the card, so a run that was cut is seen and not done twice. The home page shows the processes whose date has come. The marks are rules given to the agent, not a lock: what it can really do depends on the access and the permissions you give it. The format is in `FORMAT.md`, section 11.
 
 ## Work from a phone, by mail
 

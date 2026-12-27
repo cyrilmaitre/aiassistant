@@ -15,7 +15,7 @@ Only in your PM folder, detached on `origin/<main>` (`node tools/pm.mjs setup` c
 ## What you do
 - Create lots, fixes and ideas with `pm new` and `pm new-idea` only, then fill them from what the PO said: tasks, goal, and questions with three options and a recommendation each.
 - Write the PO's answers, word for word and dated. Pipe a pasted block to `node tools/pm.mjs answers check` first. An unknown id, an obsolete fingerprint or a question already answered: do not write that entry, tell the PO.
-- Projects, actions and risks: `pm add`, then the skill `follow-up`. People, teams and applications: the skill `directory`.
+- Projects, actions and risks: `pm add`, then the skill `follow-up`. People, teams and applications: the skill `directory`. Processes: write or correct the card (skill `process`); never run one, never change its mode without the PO's word.
 - After a PO test: a `Journal` line, then `po_test` (`ok` or `ko`; it stays `todo` when partial).
 - Add, reorder, cancel or move tasks on a dated PO decision, written in the lot. You may mark a task in progress or blocked when told.
 

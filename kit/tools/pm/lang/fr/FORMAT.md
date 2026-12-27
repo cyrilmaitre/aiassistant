@@ -191,3 +191,33 @@ Texte libre.
 - Pour une application, le texte a en général ces titres : `## Architecture`, `## Points d'attention`, `## Comment faire`.
 - `checked` : le jour où la fiche a été confirmée. Après 180 jours, la page demande de la revoir.
 - Ni mot de passe, ni jeton, ni clé. Une fiche peut être supprimée, quand plus rien ne la cite.
+
+## 11. Processus
+Une tâche qui revient, dans `<docs>/cards/processes/`. C'est une fiche (section 10), avec les étapes dans son texte.
+```
+---
+name: monthly-access-review
+title: Revue mensuelle des accès
+mode: guided
+every: month
+next: 2026-01-31
+owner: alex-martin
+apps: [invoice-api]
+access: [lecture de la liste des utilisateurs]
+checked: 2026-01-14
+---
+Quand et pourquoi, en une phrase.
+
+## Étapes
+1. Exporter la liste des utilisateurs. Bon quand le fichier a une ligne par utilisateur.
+2. La comparer aux fiches de l'équipe, et lister les écarts.
+3. [stop] Envoyer la liste au responsable de l'équipe.
+
+## Passages
+- 2026-01-02 — fait — 2 écarts, envoyé
+```
+- Clés : `mode` (obligatoire : `draft` brouillon, `guided` guidé ou `alone` seul), `every` (`week`, `month`, `quarter` ou `year`), `next` (la prochaine date), `owner` et `contacts` (personnes), `apps`, `projects`, `access`, `links`, `summary`, `approved` (écrit par l'outil). Les valeurs sont les mêmes dans toutes les langues.
+- `[stop]` dans une étape : demander au PO à chaque fois, dans tous les modes. `[allowed]` : le PO laisse passer cette étape en mode `alone` ; en mode guidé, elle est demandée comme les autres. Une étape sans marque n'a pas d'effet au-dehors.
+- `alone` vaut pour les étapes telles que le PO les a approuvées (`approved` est leur empreinte). Quand elles changent, le processus redevient guidé jusqu'à une nouvelle approbation du PO.
+- Un passage : `- <date> — <état> — <note>`, le plus récent d'abord ; les états sont `en cours`, `fait`, `échec`, `annulé`. Un seul peut être en cours. `pm process <name> start`, `note`, `done`, `failed`, `cancelled` l'écrivent ; `done` avance aussi `next` et `checked`.
+- `pm process <name>` affiche comment le faire maintenant. L'accueil de la page montre les processus dont la date est venue et les passages en cours.

@@ -1,6 +1,7 @@
-// The directory: the cards of the people, teams and applications, with a search; and the page of one card.
+// The directory: the cards of the people, teams, applications and processes, with a search; and the page of one card.
 import { backLinks, CARD_KINDS, findCard, isStale, personOf, selectCards, STALE_DAYS, titleOf } from '../cards.mjs';
 import { localDate } from '../numbering.mjs';
+import { isDue, processOf } from '../processes.mjs';
 import { allItems, isClosed } from '../registers.mjs';
 import { vocab } from '../vocab.mjs';
 import { esc, inlineMd, md, page, t } from './layout.mjs';
@@ -21,8 +22,22 @@ function linkTo(snapshot, kind, name) {
 }
 
 const free = (value) => (/^https?:\/\/\S+$/.test(value) ? `<a href="${esc(value)}">${esc(value)}</a>` : esc(value));
+const spoken = vocab.processes;
+/** The words of a process: the mode that really applies, the period, the date with its run in progress. */
+const PROCESS_VALUES = {
+  approved: () => [],
+  mode: (card) => { const p = processOf(card); return [`${esc(spoken.modes[p.mode])}${p.changed ? ` <span class="late">${t('processChanged')}</span>` : ''}`]; },
+  every: (card) => (card.data.every ? [esc(spoken.periods[card.data.every] ?? card.data.every)] : []),
+  next: (card) => {
+    const { open } = processOf(card);
+    const text = [card.data.next, open && `${spoken.states.open}${open.note ? ` (${open.note})` : ''}`].filter(Boolean).join(' · ');
+    return text ? [`<span${isDue(card, localDate()) ? ' class="late"' : ''}>${esc(text)}</span>`] : [];
+  },
+};
+
 /** The values of one key, as links when they name something. */
 function valuesOf(snapshot, card, key) {
+  if (card.kind === 'process' && Object.hasOwn(PROCESS_VALUES, key)) return PROCESS_VALUES[key](card);
   const { one, many } = CARD_KINDS[card.kind];
   const kind = one[key] ?? many[key];
   return [card.data[key] ?? []].flat().filter((v) => v !== '').map((v) => (kind ? linkTo(snapshot, kind, v) : free(v)));
@@ -30,7 +45,7 @@ function valuesOf(snapshot, card, key) {
 const checkedCell = (card, today) => `<span${isStale(card, today) ? ' class="late"' : ''}>${esc(card.data.checked ?? '')}${isStale(card, today) ? ` · ${t('toRecheck')}` : ''}</span>`;
 
 /** The columns of each table: a key of the card, or a link from another card ("person.teams"). */
-const COLUMNS = { person: ['role', 'teams', 'reports_to', 'site', 'apps', 'projects'], team: ['lead', 'person.teams', 'apps', 'projects'], app: ['summary', 'team', 'contacts', 'projects'] };
+const COLUMNS = { person: ['role', 'teams', 'reports_to', 'site', 'apps', 'projects'], team: ['lead', 'person.teams', 'apps', 'projects'], app: ['summary', 'team', 'contacts', 'projects'], process: ['mode', 'next', 'every', 'owner', 'apps'] };
 
 function table(snapshot, kind, cards, today) {
   if (cards.length === 0) return none();
@@ -64,6 +79,13 @@ export function renderCard(snapshot, kind, name, { options = {}, now = new Date(
 ${md(snapshot, card.text)}
 ${kind === 'person' ? `<section id="items"><h2>${t('followUpTitle')}</h2>${items.length === 0 ? none() : `<ul>${items.map((i) => `<li><strong>${esc(i.id)}</strong> ${inlineMd(i.title)}${i.due ? ` <small>${esc(i.due)}</small>` : ''} ${i.project ? linkTo(snapshot, 'project', i.project) : ''}</li>`).join('')}</ul>`}</section>` : ''}`;
   return page({ title: titleOf(card), body, snapshot, options, now });
+}
+
+/** On the home page: the processes to do now, and the runs in progress. Nothing when there is none. */
+export function processesBlock(snapshot, now) {
+  const due = cardsOf(snapshot).filter((c) => isDue(c, localDate(now)));
+  if (due.length === 0) return '';
+  return `<section id="processes"><h2><a href="/directory#process">${t('processesDue')}</a></h2><ul>${due.map((c) => `<li>${cardLink(c)} <small>${[...valuesOf(snapshot, c, 'next'), ...valuesOf(snapshot, c, 'mode')].join(' · ')}</small></li>`).join('')}</ul></section>`;
 }
 
 /** On the follow-up page of a project: its people, teams and applications. */

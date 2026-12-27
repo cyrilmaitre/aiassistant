@@ -35,6 +35,7 @@ Every work commit ends with `Lot-Task: <id>/<Tn>`, one line per task. `pm merged
 | `pm new`, `pm new-idea`, `pm sync`, `pm push` | the PM folder cycle |
 | `pm add`, `pm list` | projects, actions, risks and requests (skill `follow-up`) |
 | `pm list person`, `team` or `app`, `pm card <name>` | the cards (skill `directory`) |
+| `pm list process [--late]`, `pm process <name> …` | the processes and their runs (skill `process`) |
 | `pm merged [<id>]` | which branches are merged, which done tasks are in `<main>` |
 | `pm answers check` | checks a block of answers read on the standard input |
 | `pm index [--write]` | prints or writes `<docs>/LOTS.md` |

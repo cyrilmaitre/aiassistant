@@ -394,7 +394,9 @@
     "staleCount": "{n} card(s) to check again (checked more than {days} days ago)",
     "requests": "Requests for information",
     "colRequester": "Requester",
-    "draftsReady": "Answers ready to send (drafts of the mailbox)"
+    "draftsReady": "Answers ready to send (drafts of the mailbox)",
+    "processesDue": "Processes to do",
+    "processChanged": "the steps changed: to approve again"
   },
   "agents": {
     "look": "to look at",
@@ -497,7 +499,8 @@
     "titles": {
       "person": "People",
       "team": "Teams",
-      "app": "Applications"
+      "app": "Applications",
+      "process": "Processes"
     },
     "fields": {
       "role": "Role",
@@ -516,7 +519,12 @@
       "access": "Access needed",
       "team": "Team",
       "contacts": "Contacts",
-      "depends_on": "Depends on"
+      "depends_on": "Depends on",
+      "mode": "Mode",
+      "every": "Every",
+      "next": "Next date",
+      "approved": "Approved steps",
+      "owner": "Owner"
     },
     "back": {
       "person.reports_to": "Manages",
@@ -527,7 +535,31 @@
       "team.apps": "Teams that work on it",
       "app.team": "Applications of the team",
       "app.contacts": "Contact for",
-      "app.depends_on": "Used by"
+      "app.depends_on": "Used by",
+      "process.owner": "Owner of the process",
+      "process.contacts": "Contact for the process",
+      "process.apps": "Processes that use it"
+    }
+  },
+  "processes": {
+    "steps": "Steps",
+    "runs": "Runs",
+    "states": {
+      "open": "in progress",
+      "done": "done",
+      "failed": "failed",
+      "cancelled": "cancelled"
+    },
+    "modes": {
+      "draft": "draft, to read",
+      "guided": "guided",
+      "alone": "alone"
+    },
+    "periods": {
+      "week": "week",
+      "month": "month",
+      "quarter": "quarter",
+      "year": "year"
     }
   },
   "mail": {
@@ -542,7 +574,8 @@
     "news": {
       "late": "Late action",
       "risk": "High risk",
-      "draft": "Answer to read again in your drafts"
+      "draft": "Answer to read again in your drafts",
+      "process": "Process to do"
     },
     "kinds": {
       "question": "Question",

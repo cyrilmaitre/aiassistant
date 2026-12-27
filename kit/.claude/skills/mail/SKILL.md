@@ -18,6 +18,7 @@ Only one session watches the mailbox: the main agent of the PO. `node tools/mail
 - **Answers understood**: a block, already checked. Write the answers word for word (skills `lots`, `follow-up`). An entry with an error is not written.
 - **Not understood for sure**: never choose. Ask again, with your best reading.
 - Always reply with `mail tell`: what you understood, what you did, what you still need. Short: it is read on a phone.
+- "Do the process …": skill `process`. Its confirmations go by `mail tell`, with the exact content; the reply is an order.
 - Ask for a confirmation by mail before what cannot be undone: delete, approve, merge, write to somebody. The answer `go` to a merge request of a digest is that confirmation.
 
 ## Questions by mail

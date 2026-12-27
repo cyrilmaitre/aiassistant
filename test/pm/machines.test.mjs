@@ -11,8 +11,8 @@ import { checkFiles, commitAll, errorsOf, LOT_PATH, lotText, makeGitRepo, makePm
 
 const DIR = 'assets/machines';
 const BASE = {
-  name: 'laptop', title: 'Portable Windows 16 Go', os: 'windows', os_version: '10.0.26200', cpu: 'Intel Core i5 (8 threads)',
-  memory_gb: '15.9', disk_free_gb: '33.7', gpu: 'Intel UHD', tailscale: 'laptop', roles: '[lot-sessions, ui-tests]',
+  name: 'laptop', title: 'Portable de test', os: 'windows', os_version: '10.0.20000', cpu: 'Sample CPU (4 threads)',
+  memory_gb: '8.5', disk_free_gb: '50.5', gpu: 'Sample GPU', tailscale: 'laptop', roles: '[lot-sessions, ui-tests]',
   cannot: '[security]', measured: '2026-12-21', updated: '2026-12-22',
 };
 const machine = ({ header = {}, body = 'Mesures du 2026-12-21 : tout va bien.\n' } = {}) => {
@@ -65,7 +65,7 @@ test('machines: a public IP address, an e-mail or a secret is an error', () => {
 
 test('machines: private, Tailscale and loopback addresses, Windows versions and times pass', () => {
   const body = ['10.1.2.3 192.168.1.20 172.20.0.5 100.101.102.103 127.0.0.1 169.254.1.1 fd7a:115c::1 ::1',
-    'Windows 11 10.0.26200 et 10.0.22631.4602, mesuré à 14:05:33, task-list, disk-usage.', 'Le token est stocké hors du dépôt.'].join('\n') + '\n';
+    'Windows 11 10.0.20000 et 10.0.22631.4602, mesuré à 14:05:33, task-list, disk-usage.', 'Le token est stocké hors du dépôt.'].join('\n') + '\n';
   assert.deepEqual(errorsOf(checkMachine(machine({ body }))), []);
   assert.match(errors(machine({ body: '172.32.0.1\n' })), /public IP/);
   assert.match(errors(machine({ body: '100.128.0.1\n' })), /public IP/);
@@ -98,21 +98,21 @@ test('machines: pm push accepts assets/machines/ and still refuses other files',
 });
 
 const probe = (over = {}) => ({
-  platform: 'win32', release: '10.0.26200', cpus: Array(8).fill({ model: 'Intel(R) Core(TM) i5 @ 2.30GHz' }), totalBytes: 16 * 2 ** 30,
-  freeDiskBytes: () => 33.7 * 2 ** 30, today: () => '2026-12-22', run: () => 'Intel(R) UHD Graphics 630\r\nNVIDIA GeForce GTX 1060\r\n', ...over,
+  platform: 'win32', release: '10.0.20000', cpus: Array(4).fill({ model: 'Sample(R) CPU(TM) @ 2.00GHz' }), totalBytes: 8 * 2 ** 30,
+  freeDiskBytes: () => 50.5 * 2 ** 30, today: () => '2026-12-22', run: () => 'Sample(R) GPU A\r\nSample GPU B\r\n', ...over,
 });
 
 test('machine draft: Windows and Linux drafts pass pm check once saved', () => {
   const win = draftMachine('laptop', probe());
   assert.match(win, /^os: windows$/m);
-  assert.match(win, /^gpu: Intel\(R\) UHD Graphics 630 \+ NVIDIA GeForce GTX 1060$/m);
+  assert.match(win, /^gpu: Sample\(R\) GPU A \+ Sample GPU B$/m);
   assert.match(win, /`npm run final`/);
   assert.doesNotMatch(win, /\{\w+\}/);
   assert.deepEqual(checkMachine(win), []);
-  const lspci = '00:02.0 VGA compatible controller: Intel Corporation Alder Lake GT2\n00:1f.3 Audio device: Intel\n';
-  const linux = draftMachine('desk', probe({ platform: 'linux', release: '6.5.0-valve', run: () => lspci }));
+  const lspci = '00:02.0 VGA compatible controller: Sample Corporation GPU C\n00:1f.3 Audio device: Sample\n';
+  const linux = draftMachine('desk', probe({ platform: 'linux', release: '6.5.0', run: () => lspci }));
   assert.match(linux, /^os: linux$/m);
-  assert.match(linux, /^gpu: Intel Corporation Alder Lake GT2$/m);
+  assert.match(linux, /^gpu: Sample Corporation GPU C$/m);
   assert.match(linux, /^cannot: \[\]$/m);
   assert.doesNotMatch(linux, /\{\w+\}/);
   assert.deepEqual(checkMachine(linux, 'desk.md'), []);

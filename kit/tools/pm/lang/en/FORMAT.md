@@ -191,3 +191,33 @@ Free text.
 - For an application, the text usually has these headings: `## Architecture`, `## Points of attention`, `## How to`.
 - `checked`: the day the card was confirmed. After 180 days the page asks to check it again.
 - No password, token or key. A card may be deleted, once nothing names it.
+
+## 11. Processes
+A task that comes back, in `<docs>/cards/processes/`. It is a card (section 10), with the steps in its text.
+```
+---
+name: monthly-access-review
+title: Monthly access review
+mode: guided
+every: month
+next: 2026-01-31
+owner: alex-martin
+apps: [invoice-api]
+access: [read access to the user list]
+checked: 2026-01-14
+---
+When and why, in a sentence.
+
+## Steps
+1. Export the list of the users. Right when the file has one line per user.
+2. Compare it with the cards of the team, and list the differences.
+3. [stop] Send the list to the lead of the team.
+
+## Runs
+- 2026-01-02 — done — 2 differences, sent
+```
+- Keys: `mode` (needed: `draft`, `guided` or `alone`), `every` (`week`, `month`, `quarter` or `year`), `next` (the next date), `owner` and `contacts` (people), `apps`, `projects`, `access`, `links`, `summary`, `approved` (written by the tool). The values are the same in every language.
+- `[stop]` in a step: ask the PO every time, in every mode. `[allowed]`: the PO lets this step pass in the mode `alone`; guided, it is asked like the others. A step without a mark has no effect outside.
+- `alone` holds for the steps as the PO approved them (`approved` is their fingerprint). When they change, the process is guided until the PO approves it again.
+- A run: `- <date> — <state> — <note>`, the latest first; the states are `in progress`, `done`, `failed`, `cancelled`. Only one may be in progress. `pm process <name> start`, `note`, `done`, `failed`, `cancelled` write it; `done` also moves `next` and `checked`.
+- `pm process <name>` prints how to do it now. The page shows on its home the processes whose date has come and the runs in progress.

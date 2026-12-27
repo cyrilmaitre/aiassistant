@@ -394,7 +394,9 @@
     "staleCount": "{n} fiche(s) à revoir (vérifiées il y a plus de {days} jours)",
     "requests": "Demandes d'information",
     "colRequester": "Demandeur",
-    "draftsReady": "Réponses prêtes à envoyer (brouillons de la boîte mail)"
+    "draftsReady": "Réponses prêtes à envoyer (brouillons de la boîte mail)",
+    "processesDue": "Processus à faire",
+    "processChanged": "les étapes ont changé : à approuver de nouveau"
   },
   "agents": {
     "look": "à regarder",
@@ -497,7 +499,8 @@
     "titles": {
       "person": "Personnes",
       "team": "Équipes",
-      "app": "Applications"
+      "app": "Applications",
+      "process": "Processus"
     },
     "fields": {
       "role": "Rôle",
@@ -516,7 +519,12 @@
       "access": "Accès nécessaires",
       "team": "Équipe",
       "contacts": "Référents",
-      "depends_on": "Dépend de"
+      "depends_on": "Dépend de",
+      "mode": "Mode",
+      "every": "Chaque",
+      "next": "Prochaine date",
+      "approved": "Étapes approuvées",
+      "owner": "Responsable"
     },
     "back": {
       "person.reports_to": "Encadre",
@@ -527,7 +535,31 @@
       "team.apps": "Équipes qui y travaillent",
       "app.team": "Applications de l'équipe",
       "app.contacts": "Référent de",
-      "app.depends_on": "Utilisée par"
+      "app.depends_on": "Utilisée par",
+      "process.owner": "Responsable du processus",
+      "process.contacts": "Contact pour le processus",
+      "process.apps": "Processus qui l'utilisent"
+    }
+  },
+  "processes": {
+    "steps": "Étapes",
+    "runs": "Passages",
+    "states": {
+      "open": "en cours",
+      "done": "fait",
+      "failed": "échec",
+      "cancelled": "annulé"
+    },
+    "modes": {
+      "draft": "brouillon, à lire",
+      "guided": "guidé",
+      "alone": "seul"
+    },
+    "periods": {
+      "week": "semaine",
+      "month": "mois",
+      "quarter": "trimestre",
+      "year": "année"
     }
   },
   "mail": {
@@ -542,7 +574,8 @@
     "news": {
       "late": "Action en retard",
       "risk": "Risque élevé",
-      "draft": "Réponse à relire dans tes brouillons"
+      "draft": "Réponse à relire dans tes brouillons",
+      "process": "Processus à faire"
     },
     "kinds": {
       "question": "Question",

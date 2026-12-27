@@ -14,6 +14,7 @@ import { formatMerged, makeTrailerIndex, mergedReport, taskInMain } from './merg
 import { newIdea } from './newidea.mjs';
 import { newLot } from './newlot.mjs';
 import { PmError } from './pmerror.mjs';
+import { processCommand } from './processcommand.mjs';
 import { pushPm } from './push.mjs';
 import { fetchAll, sync } from './pmfolder.mjs';
 import { formatProblem, printReport } from './report.mjs';
@@ -146,4 +147,4 @@ function config({ args, out }) {
   return 0;
 }
 
-export const COMMANDS = { setup, config, add: addCommand, list: (ctx) => (Object.hasOwn(CARD_KINDS, ctx.args[0] ?? '') ? listCards(ctx) : listCommand(ctx)), card: cardCommand, serve, check, new: create, 'new-idea': createIdea, sync: syncCommand, push, merged, answers, index, prompt, machine: machineCommand };
+export const COMMANDS = { setup, config, add: addCommand, list: (ctx) => (Object.hasOwn(CARD_KINDS, ctx.args[0] ?? '') ? listCards(ctx) : listCommand(ctx)), card: cardCommand, process: processCommand, serve, check, new: create, 'new-idea': createIdea, sync: syncCommand, push, merged, answers, index, prompt, machine: machineCommand };

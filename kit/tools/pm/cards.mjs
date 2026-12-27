@@ -1,10 +1,11 @@
-// The cards: people, teams and applications, one file each in <docs>/cards/<folder>/<name>.md: a front matter, then a free text.
+// The cards: people, teams, applications and processes (processes.mjs), one file each in <docs>/cards/<folder>/<name>.md: a front matter, then a free text.
 // A card names another one by its file name, and a project of the follow-up by its number. A new kind of card is one entry in
 // CARD_KINDS and its words in lang/<language>/vocab.json.
 import { basename } from 'node:path';
 import { DOCS } from './config.mjs';
 import { readFrontMatter } from './frontmatter.mjs';
 import { Problems } from './problems.mjs';
+import { checkProcess } from './processes.mjs';
 import { findSecrets } from './secrets.mjs';
 import { joinTrimmed, splitLines } from './text.mjs';
 import { isIsoDate } from './vocab.mjs';
@@ -18,13 +19,14 @@ export const CARD_KINDS = {
   person: { folder: 'people', texts: ['role', 'site', 'email'], lists: ['aliases'], one: { reports_to: 'person' }, many: { teams: 'team', apps: 'app', projects: 'project' } },
   team: { folder: 'teams', texts: ['summary'], lists: [], one: { lead: 'person', parent: 'team' }, many: { apps: 'app', projects: 'project' } },
   app: { folder: 'apps', texts: ['summary'], lists: ['repos', 'links', 'access'], one: { team: 'team' }, many: { contacts: 'person', depends_on: 'app', projects: 'project' } },
+  process: { folder: 'processes', required: ['mode'], texts: ['summary', 'mode', 'every', 'next', 'approved'], lists: ['links', 'access'], one: { owner: 'person' }, many: { contacts: 'person', apps: 'app', projects: 'project' } },
 };
 const REQUIRED = ['name', 'title', 'checked'];
 const NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const URL_WITH_PASSWORD = /\/\/[^/\s:@]+:[^/\s@]+@/;
 
-const keysOf = ({ texts, lists, one, many }) => Object.fromEntries([
-  ...REQUIRED.map((k) => [k, true]), ...[...texts, ...lists, ...Object.keys(one), ...Object.keys(many)].map((k) => [k, false])]);
+const keysOf = ({ texts, lists, one, many, required = [] }) => Object.fromEntries([
+  ...REQUIRED.map((k) => [k, true]), ...[...texts, ...lists, ...Object.keys(one), ...Object.keys(many)].map((k) => [k, required.includes(k)])]);
 
 function readCard(kind, path, text) {
   const problems = new Problems();
@@ -117,6 +119,7 @@ export function checkCards(cards, registers, problems) {
     problems.addAll(card.problems);
     checkValues(card, problems);
     checkSecrets(card, problems);
+    if (card.kind === 'process' && card.problems.errorCount === 0) checkProcess(card, problems);
     for (const { key, kind, name } of linksOf(card)) {
       if (kind === 'project' ? !projects.has(name) : !findCard(cards, kind, name)) problems.error(card.path, card.lineOf[key] ?? 1, `${key}: unknown ${kind} ${name}`);
     }
